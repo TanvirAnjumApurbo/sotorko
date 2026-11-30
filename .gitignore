@@ -1,0 +1,32 @@
+# local notes and documents
+/docs/
+*.pdf
+*.pptx
+*.docx
+/apps/web/README.md
+
+# tool and editor folders (every folder that starts with a dot)
+.*/
+
+# assistant instruction files
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+GEMINI.md
+
+# animation metadata the site never loads
+/apps/web/public/assets/moments/*/meta.json
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# dependencies, builds and system files
+node_modules/
+out/
+next-env.d.ts
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db
