@@ -28,7 +28,7 @@ export default async function AlertsPage({ params }: { params: Promise<{ lang: s
           <WaveList />
         </div>
       </main>
-      <Closing lang={lang} close={false} />
+      <Closing lang={lang} />
     </>
   );
 }

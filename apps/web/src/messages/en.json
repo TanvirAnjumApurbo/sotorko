@@ -32,22 +32,26 @@
               {
                 "label": "Message",
                 "line": "SMS or chat text",
-                "href": "check/?tab=message"
+                "href": "check/?tab=message",
+                "preview": "message"
               },
               {
                 "label": "Screenshot",
                 "line": "Reads the text in it",
-                "href": "check/?tab=screenshot"
+                "href": "check/?tab=screenshot",
+                "preview": "screenshot"
               },
               {
                 "label": "Number",
                 "line": "Shows its report history",
-                "href": "check/?tab=number"
+                "href": "check/?tab=number",
+                "preview": "number"
               },
               {
                 "label": "Link",
                 "line": "Spots fake websites",
-                "href": "check/?tab=link"
+                "href": "check/?tab=link",
+                "preview": "link"
               }
             ]
           },
@@ -57,27 +61,24 @@
               {
                 "label": "Website",
                 "line": "Free, with no account",
-                "href": "check/"
+                "href": "check/",
+                "preview": "website"
               },
               {
                 "label": "Telegram bot",
                 "line": "@SotorkoBot, from December",
-                "href": "#inputs"
+                "href": "#inputs",
+                "preview": "telegram"
               },
               {
                 "label": "Scam alerts",
                 "line": "Scams spreading now",
-                "href": "alerts/"
+                "href": "alerts/",
+                "preview": "alerts"
               }
             ]
           }
-        ],
-        "card": {
-          "tag": "Demo result",
-          "title": "A bKash OTP scam",
-          "line": "Risk 92, three red flags",
-          "href": "result/otp-scam/"
-        }
+        ]
       },
       "business": {
         "cols": [
@@ -87,17 +88,20 @@
               {
                 "label": "Transfer check API",
                 "line": "Risk before money moves",
-                "href": "business/"
+                "href": "business/",
+                "preview": "transfer"
               },
               {
                 "label": "Fraud dashboard",
                 "line": "Live reports and waves",
-                "href": "dashboard/"
+                "href": "dashboard/",
+                "preview": "dashboard"
               },
               {
                 "label": "Pilot",
                 "line": "Run it with your customers",
-                "href": "business/#pilot"
+                "href": "business/#pilot",
+                "preview": "pilot"
               }
             ]
           },
@@ -107,23 +111,91 @@
               {
                 "label": "DemoWallet",
                 "line": "Send money, with a warning",
-                "href": "wallet/"
+                "href": "wallet/",
+                "preview": "wallet"
               },
               {
                 "label": "Scam alerts",
                 "line": "Active scam waves",
-                "href": "alerts/"
+                "href": "alerts/",
+                "preview": "alerts"
               }
             ]
           }
-        ],
-        "card": {
-          "tag": "Demo",
-          "title": "DemoWallet",
-          "line": "Stops money to a reported number",
-          "href": "wallet/"
-        }
+        ]
       }
+    },
+    "previews": {
+      "message": {
+        "tag": "Demo result",
+        "title": "A bKash OTP scam",
+        "line": "Risk 92, three red flags",
+        "href": "result/otp-scam/"
+      },
+      "screenshot": {
+        "tag": "Demo result",
+        "title": "A fake Nagad bonus",
+        "line": "Risk 98, read from a screenshot",
+        "href": "result/ss-nagad-bonus/"
+      },
+      "number": {
+        "tag": "Demo result",
+        "title": "A reported number",
+        "line": "Reported 12 times in 4 days",
+        "href": "result/num-confirmed/"
+      },
+      "link": {
+        "tag": "Demo result",
+        "title": "A fake bKash link",
+        "line": "Risk 88, not bKash's address",
+        "href": "result/link-lookalike/"
+      },
+      "website": {
+        "tag": "Website",
+        "title": "Check on this site",
+        "line": "Free, with no account",
+        "href": "check/"
+      },
+      "telegram": {
+        "tag": "Telegram bot",
+        "title": "@SotorkoBot",
+        "line": "Bot checks start in December 2026",
+        "href": "#inputs"
+      },
+      "alerts": {
+        "tag": "Scam alerts",
+        "title": "Scams spreading now",
+        "line": "Masked examples of each wave",
+        "href": "alerts/"
+      },
+      "transfer": {
+        "tag": "For banks and wallets",
+        "title": "Transfer check",
+        "line": "A warning before the money moves",
+        "href": "business/"
+      },
+      "dashboard": {
+        "tag": "For banks and wallets",
+        "title": "Fraud dashboard",
+        "line": "Reports, waves and top numbers",
+        "href": "dashboard/"
+      },
+      "pilot": {
+        "tag": "Pilot",
+        "title": "Start with a pilot",
+        "line": "One bank or wallet, 3 months",
+        "href": "business/#pilot"
+      },
+      "wallet": {
+        "tag": "Demo",
+        "title": "DemoWallet",
+        "line": "Stops money to a reported number",
+        "href": "wallet/"
+      }
+    },
+    "previewUi": {
+      "transferAmount": "Tk 5,000",
+      "transferAnswer": "Warn the customer"
     }
   },
   "common": {
@@ -171,7 +243,16 @@
   },
   "home": {
     "hero": {
-      "h1": "Bangla scam checker for mobile money users",
+      "h1": [
+        {
+          "text": "Bangla scam checker",
+          "mark": true
+        },
+        {
+          "text": "for mobile money users",
+          "mark": false
+        }
+      ],
       "lead": "Paste a message, screenshot, number or link. Before you send money or share a PIN, Sotorko tells you in plain Bangla how risky it is and what to do next.",
       "secondary": "Try a demo",
       "proof": "Free, with no account. Reads Bangla, Banglish and English messages.",

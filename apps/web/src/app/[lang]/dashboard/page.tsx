@@ -28,7 +28,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ lang
           <Dashboard />
         </div>
       </main>
-      <Closing lang={lang} close={false} />
+      <Closing lang={lang} />
     </>
   );
 }

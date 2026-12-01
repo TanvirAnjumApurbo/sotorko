@@ -203,7 +203,7 @@ export default async function ResultPage({ params }: { params: Promise<{ lang: s
           <ResultActions id={d.id} layout="bar" />
         </div>
       </main>
-      <Closing lang={lang} close={false} />
+      <Closing lang={lang} />
     </>
   );
 }

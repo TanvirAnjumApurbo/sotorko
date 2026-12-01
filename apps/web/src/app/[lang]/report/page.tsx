@@ -38,7 +38,7 @@ export default async function ReportPage({ params }: { params: Promise<{ lang: s
           </div>
         </div>
       </main>
-      <Closing lang={lang} close={false} />
+      <Closing lang={lang} />
     </>
   );
 }

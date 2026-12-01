@@ -32,22 +32,26 @@
               {
                 "label": "মেসেজ",
                 "line": "এসএমএস বা চ্যাটের লেখা",
-                "href": "check/?tab=message"
+                "href": "check/?tab=message",
+                "preview": "message"
               },
               {
                 "label": "স্ক্রিনশট",
                 "line": "ছবি থেকে লেখা পড়ে",
-                "href": "check/?tab=screenshot"
+                "href": "check/?tab=screenshot",
+                "preview": "screenshot"
               },
               {
                 "label": "নম্বর",
                 "line": "রিপোর্টের ইতিহাস দেখায়",
-                "href": "check/?tab=number"
+                "href": "check/?tab=number",
+                "preview": "number"
               },
               {
                 "label": "লিংক",
                 "line": "নকল ওয়েবসাইট ধরে",
-                "href": "check/?tab=link"
+                "href": "check/?tab=link",
+                "preview": "link"
               }
             ]
           },
@@ -57,27 +61,24 @@
               {
                 "label": "ওয়েবসাইট",
                 "line": "বিনামূল্যে, অ্যাকাউন্ট ছাড়াই",
-                "href": "check/"
+                "href": "check/",
+                "preview": "website"
               },
               {
                 "label": "টেলিগ্রাম বট",
                 "line": "@SotorkoBot, ডিসেম্বরে চালু",
-                "href": "#inputs"
+                "href": "#inputs",
+                "preview": "telegram"
               },
               {
                 "label": "স্ক্যাম অ্যালার্ট",
                 "line": "এখন যে প্রতারণা ছড়াচ্ছে",
-                "href": "alerts/"
+                "href": "alerts/",
+                "preview": "alerts"
               }
             ]
           }
-        ],
-        "card": {
-          "tag": "ডেমো ফলাফল",
-          "title": "বিকাশ ওটিপি প্রতারণা",
-          "line": "ঝুঁকি ৯২, তিনটি লাল সংকেত",
-          "href": "result/otp-scam/"
-        }
+        ]
       },
       "business": {
         "cols": [
@@ -87,17 +88,20 @@
               {
                 "label": "লেনদেন যাচাই API",
                 "line": "টাকা যাওয়ার আগে ঝুঁকি",
-                "href": "business/"
+                "href": "business/",
+                "preview": "transfer"
               },
               {
                 "label": "ফ্রড ড্যাশবোর্ড",
                 "line": "লাইভ রিপোর্ট ও ঢেউ",
-                "href": "dashboard/"
+                "href": "dashboard/",
+                "preview": "dashboard"
               },
               {
                 "label": "পাইলট",
                 "line": "আপনার গ্রাহকদের নিয়ে চালান",
-                "href": "business/#pilot"
+                "href": "business/#pilot",
+                "preview": "pilot"
               }
             ]
           },
@@ -107,23 +111,91 @@
               {
                 "label": "DemoWallet",
                 "line": "সতর্কবার্তাসহ সেন্ড মানি",
-                "href": "wallet/"
+                "href": "wallet/",
+                "preview": "wallet"
               },
               {
                 "label": "স্ক্যাম অ্যালার্ট",
                 "line": "সক্রিয় প্রতারণার ঢেউ",
-                "href": "alerts/"
+                "href": "alerts/",
+                "preview": "alerts"
               }
             ]
           }
-        ],
-        "card": {
-          "tag": "ডেমো",
-          "title": "DemoWallet",
-          "line": "রিপোর্ট হওয়া নম্বরে টাকা থামায়",
-          "href": "wallet/"
-        }
+        ]
       }
+    },
+    "previews": {
+      "message": {
+        "tag": "ডেমো ফলাফল",
+        "title": "বিকাশ ওটিপি প্রতারণা",
+        "line": "ঝুঁকি ৯২, তিনটি লাল সংকেত",
+        "href": "result/otp-scam/"
+      },
+      "screenshot": {
+        "tag": "ডেমো ফলাফল",
+        "title": "নগদ বোনাসের ভুয়া মেসেজ",
+        "line": "ঝুঁকি ৯৮, স্ক্রিনশট থেকে পড়া",
+        "href": "result/ss-nagad-bonus/"
+      },
+      "number": {
+        "tag": "ডেমো ফলাফল",
+        "title": "রিপোর্ট হওয়া একটি নম্বর",
+        "line": "৪ দিনে ১২ বার রিপোর্ট",
+        "href": "result/num-confirmed/"
+      },
+      "link": {
+        "tag": "ডেমো ফলাফল",
+        "title": "বিকাশের নকল লিংক",
+        "line": "ঝুঁকি ৮৮, বিকাশের ঠিকানা নয়",
+        "href": "result/link-lookalike/"
+      },
+      "website": {
+        "tag": "ওয়েবসাইট",
+        "title": "এই সাইটেই যাচাই করুন",
+        "line": "বিনামূল্যে, অ্যাকাউন্ট ছাড়াই",
+        "href": "check/"
+      },
+      "telegram": {
+        "tag": "টেলিগ্রাম বট",
+        "title": "@SotorkoBot",
+        "line": "বটে যাচাই শুরু হবে ডিসেম্বর ২০২৬-এ",
+        "href": "#inputs"
+      },
+      "alerts": {
+        "tag": "স্ক্যাম অ্যালার্ট",
+        "title": "এখন যে প্রতারণা ছড়াচ্ছে",
+        "line": "প্রতিটি ঢেউয়ের উদাহরণ, নম্বর ঢাকা",
+        "href": "alerts/"
+      },
+      "transfer": {
+        "tag": "ব্যাংক ও ওয়ালেটের জন্য",
+        "title": "লেনদেন যাচাই",
+        "line": "টাকা যাওয়ার আগেই সতর্কতা",
+        "href": "business/"
+      },
+      "dashboard": {
+        "tag": "ব্যাংক ও ওয়ালেটের জন্য",
+        "title": "ফ্রড ড্যাশবোর্ড",
+        "line": "রিপোর্ট, ঢেউ আর শীর্ষ নম্বর",
+        "href": "dashboard/"
+      },
+      "pilot": {
+        "tag": "পাইলট",
+        "title": "পাইলট দিয়ে শুরু করুন",
+        "line": "একটি ব্যাংক বা ওয়ালেট, ৩ মাস",
+        "href": "business/#pilot"
+      },
+      "wallet": {
+        "tag": "ডেমো",
+        "title": "DemoWallet",
+        "line": "রিপোর্ট হওয়া নম্বরে টাকা থামায়",
+        "href": "wallet/"
+      }
+    },
+    "previewUi": {
+      "transferAmount": "৳ ৫,০০০",
+      "transferAnswer": "গ্রাহককে সতর্ক করুন"
     }
   },
   "common": {
@@ -171,7 +243,16 @@
   },
   "home": {
     "hero": {
-      "h1": "মোবাইল ব্যাংকিংয়ের জন্য বাংলা স্ক্যাম চেকার",
+      "h1": [
+        {
+          "text": "মোবাইল ব্যাংকিংয়ের জন্য",
+          "mark": false
+        },
+        {
+          "text": "বাংলা স্ক্যাম চেকার",
+          "mark": true
+        }
+      ],
       "lead": "মেসেজ, স্ক্রিনশট, নম্বর বা লিংক দিন। টাকা পাঠানো বা পিন বলার আগে সতর্ক সহজ বাংলায় জানাবে ঝুঁকি কতটা, আর এখন কী করবেন।",
       "secondary": "ডেমো দেখুন",
       "proof": "বিনামূল্যে, অ্যাকাউন্ট খুলতে হয় না। বাংলা, বাংলিশ ও ইংরেজি মেসেজ পড়ে।",

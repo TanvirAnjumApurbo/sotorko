@@ -172,7 +172,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ lang:
           </section>
         </div>
       </main>
-      <Closing lang={lang} close={false} />
+      <Closing lang={lang} />
     </>
   );
 }

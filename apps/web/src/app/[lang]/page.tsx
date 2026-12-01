@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import { Closing } from "@/components/closing";
+import { Fragment } from "react";
+import { CloseCta, Closing } from "@/components/closing";
 import { Checker } from "@/components/checker/checker";
 import { HeroCollage } from "@/components/home/hero-collage";
 import { InputsTour } from "@/components/home/inputs-tour";
 import { Moment } from "@/components/home/moment";
 import { Arrow, CheckIcon, VerdictIcon } from "@/components/icons";
+import { DeskMini, WalletMini, WaveMini } from "@/components/previews/minis";
 import { getDemo } from "@/data/demos";
-import { WAVES } from "@/data/waves";
+import { cn } from "@/lib/cn";
 import { getDict, href, isLang, type Lang } from "@/lib/i18n";
 import { bnDigits } from "@/lib/format";
 
@@ -21,7 +23,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   };
 }
 
-/* Home page. One section per screen; #business is the one contrasting band. Animation modules: marquee-row
+/* Home page. The hero, the checker, the scams and the bank band keep to whole screens; the other sections
+   are only as tall as their content. #business is the one contrasting band. Animation modules: marquee-row
    (the phrases scammers write, last row of #scams) and liquid-type (the problem figure, #problem). */
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang: raw } = await params;
@@ -41,7 +44,13 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               <div className="hero__text span-5">
                 <h1 id="hero-h" className="hero__h1">
                   <span className="h1-mask">
-                    <span>{h.hero.h1}</span>
+                    <span>
+                      {h.hero.h1.map((part) => (
+                        <Fragment key={part.text}>
+                          <span className={cn("hero__h1-part", part.mark && "hero__h1-mark")}>{part.text}</span>{" "}
+                        </Fragment>
+                      ))}
+                    </span>
                   </span>
                 </h1>
                 <p className="hero__lead" data-enter-up style={{ ["--i" as string]: 0 }}>
@@ -88,7 +97,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </section>
 
         {/* 3 · the problem, one figure set huge (liquid-type moment) */}
-        <section id="problem" className="statement" aria-labelledby="problem-h">
+        <section id="problem" className="statement fit" aria-labelledby="problem-h">
           <div className="wrap grid">
             <h2 id="problem-h" className="statement__h">
               <Moment id="liquid-type" as="span" className="mo-lt__type statement__big" opts={{ strength: 1 }}>
@@ -148,7 +157,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </section>
 
         {/* 5 · numbers, links, screenshots, Telegram (tabs) */}
-        <section id="inputs" aria-labelledby="inputs-h">
+        <section id="inputs" className="fit" aria-labelledby="inputs-h">
           <div className="wrap">
             <InputsTour />
           </div>
@@ -173,7 +182,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                 <a key={c.title} href={href(lang, c.href)} className="biz-card card card-link span-4">
                   <div className="biz-card__panel" aria-hidden="true">
                     {i === 0 && <WalletMini t={t} />}
-                    {i === 1 && <WaveMini lang={lang} />}
+                    {i === 1 && <WaveMini t={t} lang={lang} />}
                     {i === 2 && <DeskMini t={t} lang={lang} />}
                   </div>
                   <div className="biz-card__text">
@@ -191,7 +200,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </section>
 
         {/* 7 · questions (the calm section): every answer open */}
-        <section id="faq" aria-labelledby="faq-h">
+        <section id="faq" className="fit" aria-labelledby="faq-h">
           <div className="wrap grid faq">
             <div className="span-5 faq__left">
               <h2 id="faq-h" className="t-h2">
@@ -213,6 +222,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             </div>
           </div>
         </section>
+
+        {/* 8 · the closing call */}
+        <CloseCta lang={lang} />
       </main>
       <Closing lang={lang} />
     </>
@@ -279,57 +291,6 @@ function KeepCard({ t }: { t: ReturnType<typeof getDict> }) {
           ))}
         </ul>
       </div>
-    </div>
-  );
-}
-
-function WalletMini({ t }: { t: ReturnType<typeof getDict> }) {
-  return (
-    <div className="mini-phone" data-theme="light" data-ui="wallet">
-      <span className="mini-phone__brand">DemoWallet</span>
-      <span className="mini-phone__warn">
-        <VerdictIcon verdict="suspicious" className="size-5" />
-        {t.wallet.app.warnTitle}
-      </span>
-      <span className="mini-phone__line">{t.home.business.mini.reported}</span>
-      <span className="mini-phone__btn">{t.wallet.app.cancel}</span>
-      <span className="mini-phone__btn mini-phone__btn--ghost">{t.wallet.app.hold}</span>
-    </div>
-  );
-}
-
-function WaveMini({ lang }: { lang: Lang }) {
-  const w = WAVES[0]!;
-  const max = Math.max(...w.daily);
-  const pts = w.daily.map((v, i) => `${(i / (w.daily.length - 1)) * 100},${100 - (v / max) * 86}`).join(" ");
-  return (
-    <div className="mini-wave" data-theme="light" data-ui="wave">
-      <span className="mini-wave__title">{w.title[lang]}</span>
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="mini-wave__chart">
-        <polygon points={`0,100 ${pts} 100,100`} className="mini-wave__area" />
-        <polyline points={pts} className="mini-wave__line" vectorEffect="non-scaling-stroke" />
-      </svg>
-      <span className="mini-wave__meta">{getDict(lang).home.business.mini.growth}</span>
-    </div>
-  );
-}
-
-function DeskMini({ t, lang }: { t: ReturnType<typeof getDict>; lang: Lang }) {
-  const rows = [
-    ["018••-•••-245", lang === "bn" ? "১২" : "12", t.dashboard.statuses.confirmed],
-    ["017••-•••-678", lang === "bn" ? "৪" : "4", t.dashboard.statuses.suspected],
-    ["019••-•••-031", lang === "bn" ? "২" : "2", t.dashboard.statuses.pending],
-  ];
-  return (
-    <div className="mini-desk" data-theme="light" data-ui="desk">
-      <span className="mini-desk__title">{t.dashboard.top}</span>
-      {rows.map((r) => (
-        <span key={r[0]} className="mini-desk__row">
-          <span className="latin">{r[0]}</span>
-          <span className="num">{r[1]}</span>
-          <span>{r[2]}</span>
-        </span>
-      ))}
     </div>
   );
 }

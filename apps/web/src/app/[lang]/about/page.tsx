@@ -86,7 +86,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
           </section>
         </div>
       </main>
-      <Closing lang={lang} close={false} />
+      <Closing lang={lang} />
     </>
   );
 }

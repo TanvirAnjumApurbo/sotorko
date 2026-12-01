@@ -45,7 +45,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
           </div>
         </div>
       </main>
-      <Closing lang={lang} close={false} />
+      <Closing lang={lang} />
     </>
   );
 }

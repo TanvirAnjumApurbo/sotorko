@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/logo";
-import { Arrow, ChevronIcon, CloseIcon, MenuIcon, MoonIcon, SunIcon, VerdictIcon } from "@/components/icons";
+import { Arrow, ChevronIcon, CloseIcon, MenuIcon, MoonIcon, SunIcon } from "@/components/icons";
+import { MegaScene, type PreviewId } from "@/components/previews/mega-scene";
 import { useI18n } from "@/components/providers";
 import { cn } from "@/lib/cn";
 import { href, otherLang } from "@/lib/i18n";
@@ -197,10 +198,34 @@ export function SiteHeader() {
   );
 }
 
+/** The panel under a menu word: its links, and a card whose picture follows the link under the pointer
+ *  or the keyboard focus. */
 function MegaPanel({ id, which, open, instant }: { id: string; which: MegaKey; open: boolean; instant: boolean }) {
   const { lang, t } = useI18n();
   const m = t.nav.mega[which];
   const to = (h: string) => (h.startsWith("#") ? `/${lang}/${h}` : href(lang, h));
+  const topics = m.cols.flatMap((c) => c.links).map((l) => l.preview as PreviewId);
+  const first = topics[0]!;
+  const [topic, setTopic] = useState<PreviewId>(first);
+  const [used, setUsed] = useState(false); // the pictures are drawn from the first opening on
+  // every opening starts on the first link; while closing, the picture stays as it was
+  const [wasOpen, setWasOpen] = useState(open);
+  if (wasOpen !== open) {
+    setWasOpen(open);
+    if (open) {
+      setTopic(first);
+      setUsed(true);
+    }
+  }
+  // the picture changes once the pointer rests on a link, so crossing other links on the way to the card keeps it
+  const rest = useRef<number | undefined>(undefined);
+  const cancel = () => window.clearTimeout(rest.current);
+  const aim = (next: PreviewId) => {
+    cancel();
+    rest.current = window.setTimeout(() => setTopic(next), 70);
+  };
+  useEffect(() => () => window.clearTimeout(rest.current), []);
+  const card = t.nav.previews[topic];
   return (
     <div id={id} className={cn("mega", open && "is-open", instant && "is-instant")} aria-hidden={!open} inert={!open}>
       <div className="wrap grid">
@@ -210,7 +235,16 @@ function MegaPanel({ id, which, open, instant }: { id: string; which: MegaKey; o
             <ul>
               {col.links.map((l) => (
                 <li key={l.label}>
-                  <a href={to(l.href)} className="mega__link">
+                  <a
+                    href={to(l.href)}
+                    className={cn("mega__link", topic === l.preview && "is-active")}
+                    onMouseMove={() => aim(l.preview as PreviewId)}
+                    onMouseLeave={cancel}
+                    onFocus={() => {
+                      cancel();
+                      setTopic(l.preview as PreviewId);
+                    }}
+                  >
                     <span>{l.label}</span>
                     <small>{l.line}</small>
                   </a>
@@ -219,26 +253,20 @@ function MegaPanel({ id, which, open, instant }: { id: string; which: MegaKey; o
             </ul>
           </div>
         ))}
-        <a href={to(m.card.href)} className="span-3 mega__card card-link" style={{ gridColumnStart: 10 }}>
+        <a href={to(card.href)} className="mega__card card-link">
           <div className="mega__panel lit" aria-hidden="true">
-            {which === "check" ? (
-              <div className="mega__mini">
-                <span className="mega__chip">
-                  <VerdictIcon verdict="scam" className="size-3.5" />
-                  {t.common.verdict.scam}
-                </span>
-                <span className="mega__score num">{lang === "bn" ? "৯২" : "92"}</span>
-              </div>
-            ) : (
-              <div className="mega__mini mega__mini--wallet">
-                <span className="mega__warn">{t.wallet.app.warnTitle}</span>
-                <span className="mega__bar" />
-              </div>
-            )}
+            {used &&
+              topics.map((s) => (
+                <div key={s} className={cn("mega__scene", s === topic && "is-on")}>
+                  <MegaScene id={s} t={t} lang={lang} />
+                </div>
+              ))}
           </div>
-          <span className="t-label muted">{m.card.tag}</span>
-          <span className="mega__title">{m.card.title}</span>
-          <small className="muted">{m.card.line}</small>
+          <span key={topic} className="mega__text">
+            <span className="t-label muted">{card.tag}</span>
+            <span className="mega__title">{card.title}</span>
+            <small className="muted">{card.line}</small>
+          </span>
         </a>
       </div>
     </div>

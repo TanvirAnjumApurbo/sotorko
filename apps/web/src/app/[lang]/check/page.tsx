@@ -51,7 +51,7 @@ export default async function CheckPage({ params }: { params: Promise<{ lang: st
           </aside>
         </div>
       </main>
-      <Closing lang={lang} close={false} />
+      <Closing lang={lang} />
     </>
   );
 }
