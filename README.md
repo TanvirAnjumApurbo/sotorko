@@ -58,7 +58,7 @@ people keep their trust in mobile money.
 
 ## Features
 
-| | |
+| Feature | What you get |
 | --- | --- |
 | **Check anything** | Messages, screenshots, phone numbers and links, in Bangla, Banglish or English |
 | **A clear verdict** | A risk score out of 100, the words that raised it, and what to do now |
