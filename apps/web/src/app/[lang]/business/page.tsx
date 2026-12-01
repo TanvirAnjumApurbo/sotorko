@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { Closing } from "@/components/closing";
 import { Arrow, CheckIcon, MailIcon } from "@/components/icons";
 import { getDict, href, isLang, type Lang } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/share";
 import { SITE } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const t = getDict(lang);
-  return { title: { absolute: t.business.metaTitle }, description: t.business.metaDescription };
+  return pageMetadata(lang, "business/", t.business.metaTitle, t.business.metaDescription);
 }
 
 // Example request and response shown in the API section.

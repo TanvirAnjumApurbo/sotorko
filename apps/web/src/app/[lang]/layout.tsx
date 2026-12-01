@@ -7,16 +7,9 @@ import { Reveals } from "@/components/motion/reveals";
 import { Providers } from "@/components/providers";
 import { SiteHeader } from "@/components/site-header";
 import { getDict, isLang, LANGS, type Lang } from "@/lib/i18n";
+import { SITE_URL } from "@/lib/share";
 
 export const dynamicParams = false;
-
-// Absolute base for share images: NEXT_PUBLIC_SITE_URL when the team sets it, else the URL Vercel
-// gives the production build, else localhost. No domain is assumed.
-function siteUrl(): string {
-  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
-  return "http://localhost:3000";
-}
 
 export function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }));
@@ -26,8 +19,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const t = getDict(lang);
+  // each page adds its own share tags (lib/share.ts); metadataBase makes their picture and links absolute
   return {
-    metadataBase: new URL(siteUrl()),
+    metadataBase: new URL(SITE_URL || "http://localhost:3000"),
     title: t.meta.title,
     description: t.meta.description,
     applicationName: t.meta.siteName,
@@ -39,16 +33,6 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       apple: "/apple-touch-icon.png",
     },
     manifest: "/site.webmanifest",
-    openGraph: {
-      type: "website",
-      siteName: t.meta.siteName,
-      title: t.meta.title,
-      description: t.meta.description,
-      locale: lang === "bn" ? "bn_BD" : "en_US",
-      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: t.meta.ogAlt }],
-    },
-    twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description, images: ["/og-image.png"] },
-    alternates: { languages: { bn: "/bn/", en: "/en/" } },
   };
 }
 

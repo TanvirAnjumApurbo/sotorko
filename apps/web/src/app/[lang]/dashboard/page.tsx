@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { Closing } from "@/components/closing";
 import { Dashboard } from "@/components/dashboard/dashboard";
 import { getDict, isLang, type Lang } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/share";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const t = getDict(lang);
-  return { title: { absolute: t.dashboard.metaTitle }, description: t.dashboard.metaDescription };
+  return pageMetadata(lang, "dashboard/", t.dashboard.metaTitle, t.dashboard.metaDescription);
 }
 
 export default async function DashboardPage({ params }: { params: Promise<{ lang: string }> }) {

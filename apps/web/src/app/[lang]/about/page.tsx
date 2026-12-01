@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { Logo } from "@/components/brand/logo";
 import { Closing } from "@/components/closing";
 import { getDict, isLang, type Lang } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/share";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const t = getDict(lang);
-  return { title: { absolute: t.about.metaTitle }, description: t.about.metaDescription };
+  return pageMetadata(lang, "about/", t.about.metaTitle, t.about.metaDescription);
 }
 
 export default async function AboutPage({ params }: { params: Promise<{ lang: string }> }) {

@@ -3,12 +3,13 @@ import { Closing } from "@/components/closing";
 import { DemoWallet } from "@/components/wallet/demo-wallet";
 import { bnDigits } from "@/lib/format";
 import { getDict, href, isLang, type Lang } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/share";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const t = getDict(lang);
-  return { title: { absolute: t.wallet.metaTitle }, description: t.wallet.metaDescription };
+  return pageMetadata(lang, "wallet/", t.wallet.metaTitle, t.wallet.metaDescription);
 }
 
 export default async function WalletPage({ params }: { params: Promise<{ lang: string }> }) {

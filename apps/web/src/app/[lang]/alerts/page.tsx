@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { WaveList } from "@/components/alerts/wave-list";
 import { Closing } from "@/components/closing";
 import { getDict, isLang, type Lang } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/share";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const t = getDict(lang);
-  return { title: { absolute: t.alerts.metaTitle }, description: t.alerts.metaDescription };
+  return pageMetadata(lang, "alerts/", t.alerts.metaTitle, t.alerts.metaDescription);
 }
 
 export default async function AlertsPage({ params }: { params: Promise<{ lang: string }> }) {

@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { Closing } from "@/components/closing";
 import { ShieldIcon } from "@/components/icons";
 import { getDict, isLang, type Lang } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/share";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const t = getDict(lang);
-  return { title: { absolute: t.privacy.metaTitle }, description: t.privacy.metaDescription };
+  return pageMetadata(lang, "privacy/", t.privacy.metaTitle, t.privacy.metaDescription);
 }
 
 export default async function PrivacyPage({ params }: { params: Promise<{ lang: string }> }) {

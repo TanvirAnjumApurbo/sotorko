@@ -12,14 +12,14 @@ import { getDemo } from "@/data/demos";
 import { cn } from "@/lib/cn";
 import { getDict, href, isLang, type Lang } from "@/lib/i18n";
 import { bnDigits } from "@/lib/format";
+import { pageMetadata } from "@/lib/share";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const t = getDict(lang);
   return {
-    title: { absolute: t.meta.title },
-    description: t.meta.description,
+    ...pageMetadata(lang, "", t.meta.title, t.meta.description),
     other: { "page-type": "software", "site-kind": "software" },
   };
 }

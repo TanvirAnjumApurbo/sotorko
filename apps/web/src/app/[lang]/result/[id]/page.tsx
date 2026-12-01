@@ -11,6 +11,7 @@ import { getWave } from "@/data/waves";
 import { cn } from "@/lib/cn";
 import { bnDigits } from "@/lib/format";
 import { fill, getDict, href, isLang, type Dict, type Lang } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/share";
 import { SITE } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -23,8 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   if (!isLang(lang) || !d) return {};
   const t = getDict(lang);
   return {
-    title: { absolute: fill(t.result.metaTitle, { title: d.label[lang] }) },
-    description: `${t.common.verdict[d.verdict]}: ${d.explanation[lang]}`,
+    ...pageMetadata(lang, `result/${d.id}/`, fill(t.result.metaTitle, { title: d.label[lang] }), `${t.common.verdict[d.verdict]}: ${d.explanation[lang]}`),
     robots: { index: false },
   };
 }

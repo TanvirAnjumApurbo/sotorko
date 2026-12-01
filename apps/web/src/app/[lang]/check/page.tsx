@@ -3,12 +3,13 @@ import { Closing } from "@/components/closing";
 import { Checker } from "@/components/checker/checker";
 import { CheckIcon, ShieldIcon } from "@/components/icons";
 import { getDict, href, isLang, type Lang } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/share";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const t = getDict(lang);
-  return { title: { absolute: t.check.metaTitle }, description: t.check.metaDescription };
+  return pageMetadata(lang, "check/", t.check.metaTitle, t.check.metaDescription);
 }
 
 export default async function CheckPage({ params }: { params: Promise<{ lang: string }> }) {
