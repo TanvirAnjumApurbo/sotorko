@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import "../globals.css";
 import { fontVariables } from "../fonts";
+import { Reveals } from "@/components/motion/reveals";
 import { Providers } from "@/components/providers";
 import { SiteHeader } from "@/components/site-header";
 import { getDict, isLang, LANGS, type Lang } from "@/lib/i18n";
@@ -61,8 +62,13 @@ export const viewport: Viewport = {
   ],
 };
 
-// The hero's words wait for the entrance instead of flashing.
-const ENTER = "document.documentElement.classList.add('m-enter');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700)";
+// Before the first paint: m-enter holds the hero's words for their entrance instead of flashing, and rv
+// lets the motion layer hold what scrolls in until the reveal controller shows it. If the controller never
+// runs (rv-ready never arrives), rv-safe shows everything after 3 s.
+const ENTER =
+  "var d=document.documentElement;d.classList.add('m-enter','rv');" +
+  "setTimeout(function(){d.classList.add('m-enter-done')},700);" +
+  "setTimeout(function(){if(!d.classList.contains('rv-ready'))d.classList.add('rv-safe')},3000)";
 
 export default async function LangLayout({ children, params }: { children: ReactNode; params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -77,6 +83,7 @@ export default async function LangLayout({ children, params }: { children: React
         <Providers lang={lang} dict={dict}>
           <SiteHeader />
           {children}
+          <Reveals />
         </Providers>
       </body>
     </html>

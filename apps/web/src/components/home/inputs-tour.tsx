@@ -4,6 +4,7 @@ import { Tabs } from "@base-ui/react/tabs";
 import { useState } from "react";
 import { Logo } from "@/components/brand/logo";
 import { TelegramMark } from "@/components/icons";
+import { Words } from "@/components/motion/words";
 import { useI18n } from "@/components/providers";
 import { VerdictBadge } from "@/components/result/verdict";
 import { getDemo } from "@/data/demos";
@@ -11,7 +12,8 @@ import { bnDigits, num } from "@/lib/format";
 import { href } from "@/lib/i18n";
 import { SITE, telegramUrl } from "@/lib/site";
 
-/** Tabbed tour: one job at a time, in a frame that stays still. Click only. */
+/** Tabbed tour: one job at a time, in a frame that stays still. Click only. One gold indicator slides to
+ *  the chosen tab; the screen rises from the lit frame as the section scrolls in. */
 export function InputsTour() {
   const { lang, t } = useI18n();
   const s = t.home.inputs;
@@ -20,9 +22,11 @@ export function InputsTour() {
   return (
     <Tabs.Root value={tab} onValueChange={(v) => setTab(String(v))} className="tour grid">
       <div className="span-5 tour__left">
-        <div className="section-head">
-          <h2 className="t-h2">{s.h2}</h2>
-          <p>{s.p}</p>
+        <div className="section-head" data-reveal>
+          <h2 className="t-h2">
+            <Words parts={[s.h2]} />
+          </h2>
+          <p className="rv-up">{s.p}</p>
         </div>
         <Tabs.List className="tour__tabs" aria-label={s.tabsLabel}>
           {s.tabs.map((tb) => (
@@ -30,6 +34,7 @@ export function InputsTour() {
               {tb.label}
             </Tabs.Tab>
           ))}
+          <Tabs.Indicator className="tour__ind" />
         </Tabs.List>
         {s.tabs.map((tb) => (
           <Tabs.Panel key={tb.id} value={tb.id} className="tour__panel">

@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, type CSSProperties } from "react";
 import type { Flag } from "@/data/demos";
 import { cn } from "@/lib/cn";
 import type { Lang } from "@/lib/i18n";
@@ -24,9 +24,19 @@ export function segment(text: string, flags: Flag[]): Seg[] {
   return out;
 }
 
+/** Where each flag's words sit in the message, from 0 (its start) to 1 (its end): a reading pass that
+ *  moves down the message reaches them in this order. A flag with no words in the message gets 1. */
+export function flagPlaces(text: string, flags: Flag[]): number[] {
+  const len = Math.max(1, text.length);
+  return flags.map((f) => {
+    const i = f.phrase ? text.indexOf(f.phrase) : -1;
+    return i < 0 ? 1 : Math.min(1, (i + f.phrase!.length * 0.6) / len);
+  });
+}
+
 /** The message with the words that fired each rule marked in verdict red, numbered like the flag list.
- *  `shown` lets a loop reveal the marks one by one (undefined: all shown). */
-export function FlaggedText({ text, flags, lang, shown, className }: { text: string; flags: Flag[]; lang: Lang; shown?: number; className?: string }) {
+ *  `at` (from flagPlaces) gives each mark its place as --at, for a reading pass that marks them in turn. */
+export function FlaggedText({ text, flags, lang, at, className }: { text: string; flags: Flag[]; lang: Lang; at?: number[]; className?: string }) {
   const segs = segment(text, flags);
   return (
     <p className={cn("flagged", className)}>
@@ -34,7 +44,7 @@ export function FlaggedText({ text, flags, lang, shown, className }: { text: str
         s.flag === undefined ? (
           <Fragment key={k}>{s.text}</Fragment>
         ) : (
-          <span key={k} className={cn("mark", shown !== undefined && s.flag >= shown && "is-off")} data-flag={s.flag + 1}>
+          <span key={k} className="mark" data-flag={s.flag + 1} style={at ? ({ "--at": at[s.flag] } as CSSProperties) : undefined}>
             {s.text}
             <sup className="mark__n" aria-hidden="true">
               {lang === "bn" ? bnDigits(s.flag + 1) : s.flag + 1}

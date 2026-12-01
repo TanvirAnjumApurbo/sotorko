@@ -1,24 +1,27 @@
 import { Logo } from "@/components/brand/logo";
 import { Arrow } from "@/components/icons";
+import { Words, wordCount } from "@/components/motion/words";
 import { getDict, href, type Lang } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
 
-/** The closing call, centred: the last section of a page's main content. */
+/** The closing call, centred: the last section of a page's main content. Its words rise once and the gold
+ *  stop lands after the last of them (in Bangla the danda draws up), as in the logo film. */
 export function CloseCta({ lang }: { lang: Lang }) {
   const t = getDict(lang);
   const stop = lang === "bn" ? "।" : ".";
+  const parts = [t.home.close.h2];
   return (
     <section className="cta fit" aria-labelledby="cta-h">
       <div className="wrap">
-        <div className="close-type">
+        <div className="close-type" data-reveal style={{ ["--n" as string]: wordCount(parts) }}>
           <h2 id="cta-h" className="t-h2 close-type__h">
-            {t.home.close.h2}
+            <Words parts={parts} />
             <span className="close-type__stop" aria-hidden="true">
               {stop}
             </span>
           </h2>
-          <p className="close-type__line">{t.home.close.line}</p>
-          <a className="btn btn--primary btn--xl" href={href(lang, "check/")}>
+          <p className="close-type__line rv-up">{t.home.close.line}</p>
+          <a className="btn btn--primary btn--xl rv-up" href={href(lang, "check/")} style={{ ["--k" as string]: 1 }}>
             {t.nav.cta}
             <Arrow />
           </a>

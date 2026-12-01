@@ -183,6 +183,9 @@
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  /* the logo film's two curves: snap for wipes and moves (hard start, long glide), glide for arrivals */
+  --ease-snap: cubic-bezier(0.7, 0, 0.2, 1);
+  --ease-glide: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* names the animation modules read (assets/moments/*) */
   --font-text: var(--font-sans);
@@ -207,7 +210,12 @@ html {
   scroll-behavior: auto;
   overflow-x: clip;
   background: var(--bg);
+  /* a phone paints no grey flash over a tapped control: each one has its own :active state */
+  -webkit-tap-highlight-color: transparent;
 }
+/* a tap fires at once (no double-tap-zoom wait), and holding a control never selects its label */
+:where(a, button, [role="button"], [role="tab"], summary, label) { touch-action: manipulation; }
+:where(button, [role="button"], [role="tab"]) { -webkit-user-select: none; user-select: none; }
 body {
   background: var(--bg);
   color: var(--ink);
@@ -254,9 +262,11 @@ button { font: inherit; color: inherit; }
   border-radius: var(--radius-sm); font-weight: 500; text-decoration: none;
 }
 
-/* ------------------------------------------------------------------ one section per screen
-   Every section is one or two screens, its h2 first, --padt under its
-   top; .wrap is its one in-flow child. 708px of content fits one screen at 1440x900. */
+/* ------------------------------------------------------------------ section heights
+   The hero and the checker (#try) are one screen on a wide layout, but never more than 920px: on a tall
+   screen (a tablet held upright, a 1080p monitor) what fills them would otherwise stretch past what it
+   holds. Every other section is only as tall as its content (.fit), and each card as tall as what it
+   holds. A section's h2 comes first, --padt under its top; .wrap is its one in-flow child. */
 .wrap { width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--gutter); }
 .grid > * { min-width: 0; grid-column: 1 / -1; }
@@ -278,8 +288,8 @@ button { font: inherit; color: inherit; }
 
 main > section, footer.closing {
   position: relative;
-  height: calc(var(--h, 1) * 100vh);
-  height: calc(var(--h, 1) * 100svh);
+  height: calc(var(--h, 1) * min(100vh, 920px));
+  height: calc(var(--h, 1) * min(100svh, 920px));
   padding: var(--padt) 0 calc(var(--padb) + var(--bar));
 }
 main > section > .wrap, footer.closing > .wrap { position: relative; z-index: 1; height: 100%; }
@@ -294,9 +304,15 @@ main > section.g2 > .wrap > :is(.group, .fill) { align-self: stretch; }
 .group > .fill { flex: 1 1 0; min-height: 0; }
 
 @media (min-width: 640px) and (max-width: 1279px) {
-  main > section:not(.hero), footer.closing { height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh); }
+  main > section:not(.hero), footer.closing { height: auto; min-height: calc(var(--h, 1) * min(100vh, 920px)); min-height: calc(var(--h, 1) * min(100svh, 920px)); }
   :where(main > section:not(.hero), footer.closing) { display: flex; flex-direction: column; }
   main > section:not(.hero) > .wrap, footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+}
+/* a tablet: the checker stacks its parts and is as tall as they are, but never shorter than its tallest
+   input (the message tab), so switching tabs never moves the page under the reader's finger */
+@media (min-width: 640px) and (max-width: 1023px) {
+  main > section#try { min-height: 0; }
+  .try__frame .app { min-height: 680px; }
 }
 @media (max-width: 639px) {
   main > section:not(.hero), footer.closing { height: auto; min-height: calc(var(--hm, var(--h, 1)) * 100vh); min-height: calc(var(--hm, var(--h, 1)) * 100lvh); }
@@ -309,7 +325,10 @@ main > section.g2 > .wrap > :is(.group, .fill) { align-self: stretch; }
   main > section.g2:not(.g2m) > .wrap > * { align-self: stretch; }
 }
 
-/* the hero: exactly the first screen, the fixed header over its top */
+/* the hero: exactly the first screen, the fixed header over its top. Side by side, its picture is at most
+   760px tall and stands centred with the words, so a tall screen adds even space around them and never a
+   taller, emptier window. Stacked (a tablet, or any screen held upright) it is as tall as its words and its
+   picture. */
 main > .hero {
   height: 100vh; height: 100svh; min-height: 0;
   padding: calc(var(--nav) + var(--hgap)) 0 calc(var(--hpadb) + var(--bar));
@@ -386,6 +405,8 @@ html:lang(bn) .section-head > p { line-height: 1.75; }
 @media (hover: hover) and (pointer: fine) {
   .card-link:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--line-strong); transition-duration: 180ms; }
 }
+/* pressed, on any input: it sinks a hair, at once */
+.card-link:active { transform: scale(0.99); transition-duration: var(--m-press); }
 
 /* fields */
 .field {
@@ -415,22 +436,55 @@ html:lang(bn) .section-head > p { line-height: 1.75; }
 .mo-lt__type { color: var(--ink); }
 html:lang(bn) .mo-lt__type { line-height: 1.18; letter-spacing: 0; }
 
-/* ------------------------------------------------------------------ the hero's entrance
-   Once on load: the h1 rises out of its mask, then the lead, buttons and proof fade up 12px, 60ms
-   apart; the picture settles from .98 and is never hidden. Under reduced motion it all stands. */
-.h1-mask { display: block; overflow: hidden; padding-block: 0.32em; margin-block: -0.32em; }
-.h1-mask > span { display: block; }
-html.m-enter .hero[data-enter] .h1-mask > span { animation: m-rise 700ms var(--ease-enter) both; }
+/* ------------------------------------------------------------------ the motion layer
+   The logo film's rules on the page: one signal colour (the gold stop), mask reveals rather than fades,
+   snap for wipes and moves, glide for arrivals, no bounce, stillness between moves. Everything below is
+   transform, opacity or a small paint, and all of it stands still under reduced motion, without script
+   and in print.
+
+   Words: a heading's words (<Words>) each sit in their own mask. English words rise from the baseline;
+   Bangla words hang down from the matra, the way the film draws the Bangla name. The padding gives the
+   reph and the vowel signs above and below the line room inside the mask. */
+.wd { display: inline-block; vertical-align: top; overflow: hidden; padding: var(--wd-pt) 0.08em var(--wd-pb); margin: calc(-1 * var(--wd-pt)) -0.08em calc(-1 * var(--wd-pb)); }
+.wd__i { display: inline-block; }
+html:lang(en) { --wd-pt: 0.14em; --wd-pb: 0.26em; --wd-from: translateY(calc(100% + 0.34em)); }
+html:lang(bn) { --wd-pt: 0.36em; --wd-pb: 0.3em; --wd-from: translateY(calc(-100% - 0.44em)); }
+@keyframes wd-in { from { transform: var(--wd-from); } }
+@keyframes rv-up { from { opacity: 0; transform: translateY(14px); } }
+@keyframes rec-rise { from { translate: 0 44px; } }
+
+/* the hero, on load: its words arrive 42ms apart, then the lead, buttons and proof fade up 12px, 60ms
+   apart. The picture is never hidden (its own sequence is under "home: hero"). Scrolling back up to the
+   hero after leaving it plays the words and the reading pass again (hero-collage.tsx). */
 html.m-enter .hero[data-enter] [data-enter-up] { animation: m-up 520ms var(--ease-enter) both; animation-delay: calc(380ms + var(--i, 0) * 60ms); }
-html.m-enter .hero[data-enter] [data-enter-media] { animation: m-settle 900ms var(--ease-enter) both; }
-@keyframes m-rise { from { transform: translateY(108%); } }
 @keyframes m-up { from { opacity: 0; transform: translateY(12px); } }
-@keyframes m-settle { from { transform: scale(0.98); } }
+@media (prefers-reduced-motion: no-preference) {
+  html.m-enter .hero[data-enter] .wd__i { animation: wd-in 900ms var(--ease-glide) both; animation-delay: calc(var(--w, 0) * 42ms); }
+}
+
+/* the rest, each time a block comes on screen, scrolling down or back up ([data-reveal] gets .is-in from
+   components/motion/reveals.tsx and loses it only once wholly off screen, so it plays again on the way
+   back): held only under html.rv (script on) and never after html.rv-safe; the animations fill backwards
+   only, so nothing stays on an element once it has arrived (its hover and press transitions are its own) */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.rv:not(.rv-safe) [data-reveal]:not(.is-in) .wd__i { transform: var(--wd-from); }
+  html.rv:not(.rv-safe) :is([data-reveal]:not(.is-in) .rv-up, .rv-up[data-reveal]:not(.is-in)) { opacity: 0; }
+  html.rv [data-reveal].is-in .wd__i { animation: wd-in 900ms var(--ease-glide) backwards; animation-delay: calc(var(--w, 0) * 38ms); }
+  html.rv [data-reveal].is-in .rv-up { animation: rv-up 800ms var(--ease-glide) backwards; animation-delay: calc(var(--after, 260ms) + var(--k, 0) * 90ms); }
+  /* a block that is its own trigger (it sits apart from its heading): it comes in a beat after it shows */
+  html.rv .rv-up[data-reveal].is-in { animation: rv-up 800ms var(--ease-glide) backwards; animation-delay: calc(120ms + var(--k, 0) * 90ms); }
+  /* a white record rises out of its lit panel once it is on screen: a scam message (its own trigger), the
+     business pictures and the stored message (their panel's) */
+  html.rv:not(.rv-safe) .scam-card__sms[data-reveal]:not(.is-in),
+  html.rv:not(.rv-safe) :is(.biz-card__panel, .keep)[data-reveal]:not(.is-in) > * { translate: 0 44px; }
+  html.rv .scam-card__sms[data-reveal].is-in,
+  html.rv :is(.biz-card__panel, .keep)[data-reveal].is-in > * { animation: rec-rise 1000ms var(--ease-glide) backwards; animation-delay: calc(var(--k, 0) * 110ms); }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  html.m-enter .hero[data-enter] :is(.h1-mask > span, [data-enter-up], [data-enter-media]) { animation: none !important; }
+  html.m-enter .hero[data-enter] [data-enter-up] { animation: none !important; }
   .btn, .card-link, .link, .m-arrow { transition-property: background-color, color, border-color, opacity, text-decoration-color !important; }
-  .btn:active, .btn:hover, .card-link:hover { transform: none !important; }
+  .btn:active, .btn:hover, .card-link:hover, .card-link:active { transform: none !important; }
 }
 
 /* ------------------------------------------------------------------ small shared pieces */
@@ -466,11 +520,32 @@ html.m-enter .hero[data-enter] [data-enter-media] { animation: m-settle 900ms va
 .num { font-family: var(--font-manrope), var(--font-noto), sans-serif; font-variant-numeric: tabular-nums; }
 
 /* ------------------------------------------------------------------ the nav (mega menu)
-   Fixed, opaque, 72px (56 on a phone), a 1px hairline from the first paint, the same at every depth. */
-header.nav {
-  position: fixed; inset: 0 0 auto 0; z-index: 20; height: var(--nav);
-  background: var(--bg); box-shadow: inset 0 -1px 0 var(--line);
+   Fixed, 72px (56 on a phone). A translucent layer the page scrolls under: the ground at 86% with a blur
+   (enough to stay the page's own colour over the contrasting band), and a 1px hairline. At the very top
+   of a page it is clear and arrives over the first 72px of scroll
+   (a scroll timeline: compositor-driven where supported; elsewhere the layer is simply always there).
+   Solid while a menu is open, and solid for anyone who asks for less transparency.
+   The layer is the header's ::before, never the header itself: a backdrop-filter on the header would make
+   it the containing block of the fixed phone sheet inside it and squash the sheet to the bar's height. */
+header.nav { position: fixed; inset: 0 0 auto 0; z-index: 20; height: var(--nav); }
+header.nav::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: color-mix(in oklab, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: saturate(160%) blur(20px); backdrop-filter: saturate(160%) blur(20px);
+  box-shadow: inset 0 -1px 0 var(--line);
 }
+@supports (animation-timeline: scroll()) {
+  header.nav::before { animation: nav-clear linear both; animation-timeline: scroll(root block); animation-range: 0px 72px; }
+}
+@keyframes nav-clear {
+  from {
+    background-color: color-mix(in oklab, var(--bg) 0%, transparent); box-shadow: inset 0 -1px 0 transparent;
+    -webkit-backdrop-filter: saturate(100%) blur(0px); backdrop-filter: saturate(100%) blur(0px);
+  }
+}
+@media (prefers-reduced-motion: reduce) { header.nav::before { animation: none; } }
+header.nav:has(.mega.is-open, .nav__sheet.is-open)::before { animation: none; background: var(--bg); }
+@media (prefers-reduced-transparency: reduce) { header.nav::before { animation: none; background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 .nav__bar { height: 100%; display: flex; align-items: center; gap: var(--s-6); }
 .nav__logo { display: inline-flex; align-items: center; color: var(--ink); flex: none; border-radius: 4px; padding-block: 11px; }
 .nav__links { height: 100%; }
@@ -511,7 +586,8 @@ header.nav {
 .theme-toggle__sun { display: none; }
 [data-theme="dark"] .theme-toggle__sun { display: block; }
 [data-theme="dark"] .theme-toggle__moon { display: none; }
-.theme-toggle--wide { width: auto; gap: 10px; padding: 0 16px; box-shadow: inset 0 0 0 1px var(--line-strong); font: 500 15px/1 var(--font-sans); }
+/* with its label (the phone sheet), icon and words sit side by side, not stacked like the icon-only grid */
+.theme-toggle--wide { display: inline-flex; align-items: center; width: auto; gap: 10px; padding: 0 16px; box-shadow: inset 0 0 0 1px var(--line-strong); font: 500 15px/1 var(--font-sans); white-space: nowrap; }
 
 /* the mega panel: full width under the bar, a fade and a 6px drop, columns together */
 .mega {
@@ -622,21 +698,27 @@ header.nav {
 
 /* ------------------------------------------------------------------ the flagged message
    The flagged words, underlined in verdict red and numbered like the flag list. The underline
-   is a drawn background so a loop can draw it in (it flows across line breaks). */
+   is a drawn background so it can be wiped in (it flows across line breaks). */
 .flagged { overflow-wrap: anywhere; }
 .flagged .mark {
   background-image: linear-gradient(var(--scam), var(--scam)); background-repeat: no-repeat;
   background-position: 0 100%; background-size: 100% 2px; padding-bottom: 3px;
-  transition: background-size 420ms var(--ease-out);
 }
-.flagged .mark.is-off { background-size: 0% 2px; transition-duration: 160ms; }
 .flagged .mark__n {
   display: inline-grid; place-items: center; min-width: 16px; height: 16px; padding: 0 4px; margin-inline-start: 3px;
   border-radius: 999px; background: var(--scam); color: var(--surface); font: 700 10px/1 var(--font-manrope), sans-serif;
-  vertical-align: 0.6em; transition: opacity 200ms var(--ease-out), transform 300ms var(--ease-out);
+  vertical-align: 0.6em;
 }
-.flagged .mark.is-off .mark__n { opacity: 0.28; transform: scale(0.9); }
-@media (prefers-reduced-motion: reduce) { .flagged .mark, .flagged .mark__n { transition: none; } }
+/* a scam card on screen: its message rises (the motion layer), then the scam words are wiped in and the
+   verdict lands; the second card of a row a beat after the first */
+@keyframes mark-wipe { from { background-size: 0% 2px; } }
+@keyframes chip-in { from { opacity: 0; scale: 0.92; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.rv:not(.rv-safe) .scam-card__sms[data-reveal]:not(.is-in) .mark { background-size: 0% 2px; }
+  html.rv:not(.rv-safe) .scam-card__sms[data-reveal]:not(.is-in) .scam-card__verdict { opacity: 0; }
+  html.rv .scam-card__sms[data-reveal].is-in .mark { animation: mark-wipe 620ms var(--ease-snap) backwards; animation-delay: calc(var(--k, 0) * 110ms + 560ms); }
+  html.rv .scam-card__sms[data-reveal].is-in .scam-card__verdict { transform-origin: 0 50%; animation: chip-in 460ms var(--ease-glide) backwards; animation-delay: calc(var(--k, 0) * 110ms + 1120ms); }
+}
 
 .score-fill { transform-origin: left; animation: score-fill 900ms var(--ease-enter) both; }
 @keyframes score-fill { from { transform: scaleX(0); } }
@@ -822,9 +904,68 @@ html:lang(bn) .hero__h1 { line-height: 1.22; font-size: calc(var(--t-h1) * 0.937
 html:lang(bn) .hero__lead { line-height: 1.75; }
 .hero .btn-row { margin-top: var(--s-6); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
 .hero__proof { margin-top: var(--s-5); font-size: var(--t-small); color: var(--muted); max-width: 42ch; }
-.hero__art { position: relative; height: 100%; min-height: 0; align-self: stretch; }
-.hero-art { position: relative; height: 100%; }
+.hero__art { position: relative; height: 100%; min-height: 0; align-self: stretch; perspective: 1600px; perspective-origin: 60% 45%; }
+/* side by side: the picture is at most 760px tall and stands centred with the words (see "the hero") */
+@media (min-width: 1024px) and (orientation: landscape) { .hero__art { max-height: 760px; align-self: center; } }
+/* the stage: a mouse tilts it (hero-collage.tsx writes its transform); the card stands 80px in front of
+   the frame, so the two part in depth as it turns */
+.hero-art { position: relative; height: 100%; transform-style: preserve-3d; --seq: 850ms; --pass: 1000ms; }
 .hero-art__frame { position: absolute; inset: 0; border-radius: var(--radius-lg); overflow: hidden; }
+/* the frame's gold light is a layer of its own: it drifts and follows the pointer by transform alone */
+.hero-art__frame.lit { background: radial-gradient(60% 50% at 90% 100%, rgba(31, 52, 120, 0.55), rgba(31, 52, 120, 0) 70%), linear-gradient(160deg, #1b2d60 0%, #0d1838 100%); }
+.hero-light { position: absolute; left: -21%; top: -22.5%; width: 98%; height: 77%; pointer-events: none; background: radial-gradient(closest-side, rgba(227, 203, 148, 0.3), rgba(227, 203, 148, 0)); }
+/* 80px in front, the card projects about 5% larger and away from the vanishing point; set 48px in, it
+   lands where the flat card stood (32px in from the frame's lower-left corner) */
+.hero-float { position: absolute; left: 48px; bottom: 48px; width: 300px; transform: translateZ(80px); }
+/* the reading line: a 2px gold rule with a faint wake, run down the message on each reading pass */
+.hero-win__bubble { position: relative; overflow: hidden; }
+.hero-scan { position: absolute; left: 0; right: 0; top: 0; height: 45%; box-sizing: border-box; pointer-events: none; translate: 0 -110%; border-bottom: 2px solid var(--gold); background: linear-gradient(rgba(169, 132, 58, 0), rgba(169, 132, 58, 0.16)); }
+@media (prefers-reduced-motion: reduce) { .hero-scan { display: none; } }
+/* --score is registered (end of file) so it counts in whole numbers; with script on, the counter draws the
+   figure so it can count up; without script, the figure is plain text */
+.hero-card__score { --score: var(--to, 0); counter-reset: score var(--score); font-variant-numeric: tabular-nums; min-width: 1.4em; text-align: right; }
+html.m-enter .hero-card__score-n { display: none; }
+html.m-enter .hero-card__score::after { content: counter(score); }
+html.m-enter:lang(bn) .hero-card__score::after { content: counter(score, bengali); }
+
+/* the reading pass, on load and before any script: the stage stands up, the line reads down the
+   message, each phrase is marked as the line passes it (--at: its place in the message), the card rises,
+   its flags light with their marks and the score counts. Replays restart these by name (hero-collage.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+  html.m-enter .hero[data-enter] .hero-art { animation: hero-stage 1500ms var(--ease-glide) both; animation-delay: 80ms; }
+  html.m-enter .hero[data-enter] .hero-scan { animation: hero-scan var(--pass) linear both, hero-scan-out 320ms var(--ease-out) both; animation-delay: var(--seq), calc(var(--seq) + var(--pass)); }
+  html.m-enter .hero[data-enter] .hero-win .mark { animation: hero-mark 560ms var(--ease-snap) both; animation-delay: calc(var(--seq) + var(--at, 1) * var(--pass)); }
+  html.m-enter .hero[data-enter] .hero-win .mark__n { animation: hero-mark-n 380ms var(--ease-glide) both; animation-delay: calc(var(--seq) + var(--at, 1) * var(--pass) + 260ms); }
+  html.m-enter .hero[data-enter] .hero-card { animation: hero-card-in 900ms var(--ease-glide) both; animation-delay: calc(var(--seq) + 100ms); }
+  html.m-enter .hero[data-enter] .hero-card__flags li { animation: hero-flag 480ms var(--ease-glide) both; animation-delay: calc(var(--seq) + var(--at, 1) * var(--pass) + 120ms); }
+  html.m-enter .hero[data-enter] .hero-card__score { animation: hero-score calc((var(--at-last, 1) - var(--at-first, 0)) * var(--pass) + 640ms) cubic-bezier(0.3, 0.6, 0.3, 1) both; animation-delay: calc(var(--seq) + var(--at-first, 0) * var(--pass)); }
+  html.m-enter .hero[data-enter] .hero-win__phoneverdict { animation: hero-verdict 560ms var(--ease-glide) both; animation-delay: calc(var(--seq) + var(--at-last, 1) * var(--pass) + 320ms); }
+}
+/* the light drifts on a slow 24 s swing, held while paused or off screen; a phone keeps it still. It is the
+   one large layer that moves for good, so it alone is promoted ahead of time. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 640px) {
+  .hero-light { animation: hero-light-drift 24s ease-in-out infinite alternate; will-change: transform; }
+  .hero-art:is(.is-paused, [data-away]) .hero-light { animation-play-state: paused; }
+}
+@keyframes hero-stage { from { rotate: x 9deg; translate: 0 22px; scale: 0.97; } }
+@keyframes hero-scan { from { translate: 0 -110%; } to { translate: 0 122.2%; } }
+@keyframes hero-scan-out { to { opacity: 0; } }
+@keyframes hero-mark { from { background-size: 0% 2px; } }
+@keyframes hero-mark-n { from { opacity: 0; scale: 0.5; } }
+@keyframes hero-card-in { from { opacity: 0; translate: 0 28px; } }
+@keyframes hero-flag { from { opacity: 0.22; translate: 0 3px; } }
+@keyframes hero-score { from { --score: 0; } }
+@keyframes hero-verdict { from { opacity: 0; translate: 0 8px; } }
+@keyframes hero-light-drift { 0% { translate: 0 0; } 50% { translate: 7% 6%; } 100% { translate: -3% 12%; } }
+/* leaving the hero (a wide screen): the card lifts ahead of the page and the frame lags behind it */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+    .hero-float { animation: hero-float-out linear both; animation-timeline: scroll(root block); animation-range: 0px 100vh; }
+    .hero-art__frame { animation: hero-frame-out linear both; animation-timeline: scroll(root block); animation-range: 0px 100vh; }
+  }
+}
+@keyframes hero-float-out { to { translate: 0 -72px; } }
+@keyframes hero-frame-out { to { translate: 0 34px; } }
 .hero-win {
   position: absolute; left: 64px; top: 64px; right: -28px; bottom: -48px; background: #fafafc; border-radius: 14px; overflow: hidden;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 40px 80px -40px rgba(0, 0, 0, 0.7);
@@ -841,25 +982,26 @@ html:lang(bn) .hero__lead { line-height: 1.75; }
 .hero-win__phoneverdict { display: none; margin-top: 14px; }
 .hero-win__composer { margin-top: 30px; max-width: 440px; height: 46px; border-radius: 23px; box-shadow: inset 0 0 0 1px #e1e5ec; }
 .hero-card {
-  position: absolute; left: 32px; bottom: 32px; width: 300px; background: #ffffff; border-radius: 14px; padding: 18px 18px 14px;
+  position: relative; background: #ffffff; border-radius: 14px; padding: 18px 18px 14px;
   box-shadow: 0 0 0 1px rgba(11, 21, 48, 0.06), 0 32px 64px -24px rgba(0, 0, 0, 0.6);
 }
 .hero-card__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .hero-card__score { font: 500 36px/1 var(--font-display); letter-spacing: -0.02em; color: var(--scam); }
 .hero-card__flags { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 9px; font-size: 14.5px; line-height: 1.45; color: #0b1530; }
-.hero-card__flags li { display: flex; gap: 10px; align-items: baseline; transition: opacity 280ms var(--ease-out), transform 320ms var(--ease-out); }
-.hero-card__flags li.is-off { opacity: 0.22; transform: translateY(3px); transition-duration: 160ms; }
+.hero-card__flags li { display: flex; gap: 10px; align-items: baseline; }
 .hero-card__flags b { flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--scam); color: #fff; display: grid; place-items: center; font: 700 10px/1 var(--font-manrope), var(--font-noto), sans-serif; transform: translateY(2px); }
 .hero-card__foot { margin-top: 14px; padding-top: 12px; box-shadow: inset 0 1px 0 #eef0f5; display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #737d97; }
-.hero-art .loop-pause { right: 12px; bottom: 12px; }
-@media (prefers-reduced-motion: reduce) { .hero-card__flags li { transition: none; } }
+.hero__art > .loop-pause { right: 12px; bottom: 12px; }
 
-@media (min-width: 640px) and (max-width: 1023px) {
-  .hero__grid { display: flex; flex-direction: column; gap: var(--s-6); }
-  .hero__text { flex: none; }
+/* stacked (a tablet, or a wide screen held upright): the words, then the picture at a set height, so the
+   message window never towers over what it holds; the verdict sits under the message instead of a card */
+@media (min-width: 640px) and (max-width: 1023px), (min-width: 1024px) and (orientation: portrait) {
+  main > .hero { height: auto; }
+  .hero__grid { flex-direction: column; gap: var(--s-6); }
+  .hero__text { flex: none; align-self: stretch; }
   .hero__h1 { max-width: 18ch; }
-  .hero__art { flex: 1 1 0; min-height: 240px; width: 100%; }
-  .hero-card { display: none; }
+  .hero__art { flex: none; height: clamp(280px, min(54vw, 70svh), 480px); min-height: 0; width: 100%; }
+  .hero-float { display: none; }
   .hero-win__phoneverdict { display: block; }
 }
 @media (max-width: 639px) {
@@ -873,7 +1015,7 @@ html:lang(bn) .hero__lead { line-height: 1.75; }
   .hero-win__body { padding: 16px 44px 0 16px; }
   .hero-win__bubble { font-size: 14px; padding: 12px 14px; line-height: 1.85; }
   .hero-win__who { font-size: 13px; }
-  .hero-card { display: none; }
+  .hero-float { display: none; }
   .hero-win__phoneverdict { display: block; }
   .hero-win__composer { display: none; }
 }
@@ -899,6 +1041,29 @@ html:lang(bn) .head-row__side { line-height: 1.75; }
 .try__frame { margin-top: var(--s-7); display: flex; flex-direction: column; min-height: 0; }
 .try__frame > .checker { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
 .try__frame .app { flex: 1 1 0; }
+
+/* the product windows settle with the scroll (view timelines: tied to the scroll position, so they run
+   on the compositor where supported and reverse when the reader scrolls back; elsewhere they stand):
+   the checker stands up from a slight lean as it comes on screen, the tour's screen rises from its lit
+   frame, and the business band opens from an inset sheet to the full width */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @media (min-width: 640px) {
+      .try__frame { perspective: 2200px; perspective-origin: 50% 0%; }
+      .try__frame .app { transform-origin: 50% 100%; animation: app-settle linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+    }
+    .tour__stage { animation: stage-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    #business { view-timeline: --band block; }
+    #business::before { animation: band-open linear both; animation-timeline: --band; animation-range: entry 0% entry 60%; }
+  }
+}
+@keyframes app-settle { from { transform: rotateX(11deg) translateY(56px) scale(0.965); } to { transform: none; } }
+@keyframes stage-rise { from { translate: 0 72px; } }
+@keyframes band-open { from { clip-path: inset(0 calc(var(--gut) * 0.6) round 28px); } to { clip-path: inset(0 0 round 0); } }
+/* the band's ground is painted by its ::before (its own background is cleared outside the layer, at the
+   end of the file), so it can open while its content stays put */
+#business { isolation: isolate; }
+#business::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--bg); pointer-events: none; }
 @media (max-width: 1023px) {
   .head-row { row-gap: var(--s-4); }
   .try__frame { margin-top: var(--s-6); }
@@ -928,11 +1093,14 @@ html:lang(bn) .statement__line { line-height: 1.45; }
   .statement__side { margin-top: var(--s-5); }
 }
 .fn { font: 600 0.62em/1 var(--font-manrope), sans-serif; vertical-align: 0.6em; margin-inline-start: 2px; color: var(--gold-text); text-decoration: none; padding: 2px; border-radius: 3px; }
-.fn:hover { text-decoration: underline; }
+@media (hover: hover) and (pointer: fine) { .fn:hover { text-decoration: underline; } }
 
-/* what it catches: four cards (two a screen), then the marquee */
+/* what it catches: four cards in two rows, then the marquee. Each card is as tall as what it holds: its
+   words, then the lit panel with the message rising from its foot under a band of light; the two cards of
+   a row match heights. */
 .scams__h { max-width: 24ch; font-size: var(--t-h2); }
-.scams__row { margin-top: var(--s-7); flex: 1 1 auto; align-items: stretch; }
+main > section#scams > .wrap { row-gap: var(--gutter); }
+.scams__row { margin-top: var(--s-7); flex: none; align-items: stretch; }
 .group > .scams__row:first-child { margin-top: 0; }
 .scam-card {
   display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--s-5); min-height: 0; padding: var(--s-6);
@@ -940,16 +1108,22 @@ html:lang(bn) .statement__line { line-height: 1.45; }
 }
 .scam-card__text { display: grid; gap: var(--s-2); }
 .scam-card__text p { color: var(--ink-2); max-width: 48ch; }
-.scam-card__panel { border-radius: 12px; min-height: 180px; display: grid; align-items: end; padding: var(--s-6) var(--s-6) 0; overflow: hidden; }
-.scam-card__panel { padding-inline: clamp(24px, 4vw, 56px); }
+.scam-card__panel { border-radius: 12px; display: grid; align-items: end; padding: clamp(36px, 4.2vw, 60px) clamp(24px, 4vw, 56px) 0; overflow: hidden; }
 .scam-card__sms { background: #ffffff; color: #0b1530; border-radius: 16px 16px 0 0; padding: 18px 22px 26px; box-shadow: 0 -20px 50px -24px rgba(0, 0, 0, 0.6); display: grid; gap: 12px; }
 .scam-card__from { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: #283252; }
 .scam-card__avatar { width: 28px; height: 28px; border-radius: 50%; background: #e3e8f7; color: #1f3478; display: grid; place-items: center; font-weight: 700; }
 .scam-card__sms .flagged { font-size: 16px; line-height: 1.9; }
 .scam-card__verdict { display: inline-flex; align-items: center; gap: 6px; justify-self: start; font-size: 13px; font-weight: 600; color: var(--scam); background: var(--scam-bg); border-radius: 999px; padding: 4px 10px; }
 .scams__marquee { margin-top: var(--strip-space); min-width: 0; max-width: 100%; contain: inline-size; }
-@media (max-width: 1023px) { .scam-card { padding: var(--s-5); } .scam-card__panel { padding: var(--s-5) var(--s-5) 0; } }
-/* a phone: four cards and the phrases in two screens; the message rises from a slim lit edge */
+@media (max-width: 1023px) { .scam-card { padding: var(--s-5); } .scam-card__panel { padding: 32px var(--s-5) 0; } }
+/* side by side, the two cards of a row share its row lines (subgrid): their words take the height of the
+   longer one and their panels start and end level */
+@media (min-width: 640px) {
+  .scams__row { row-gap: 0; }
+  .scams__row > .scam-card { grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+  .scams__row > .scam-card > .scam-card__panel { margin-top: var(--s-5); }
+}
+/* a phone: the cards one under another; the message rises from a slim lit edge */
 @media (max-width: 639px) {
   .scam-card { gap: 12px; padding: 18px; }
   .scam-card__panel { min-height: 0; padding: 12px 12px 0; border-radius: 10px; }
@@ -973,16 +1147,28 @@ html:lang(bn) .statement__line { line-height: 1.45; }
   .scams__marquee.is-live .mo-mq__pause { right: max(12px, calc((100vw - min(100vw - 2 * var(--gut), var(--container))) / 2 - 56px)); }
 }
 
-/* the tour: tabs left, the frame right (still; one fixed height) */
+/* the tour: tabs left, the frame right (still; one fixed height). One indicator (the raised ground and
+   the gold edge) slides to the chosen tab along the tabs' faint rail; until it mounts (after hydration)
+   the chosen tab carries that look itself. The screen rises from the lit frame as the section scrolls in. */
 .tour { height: 100%; align-content: start; }
 .tour__left { display: flex; flex-direction: column; }
-.tour__tabs { display: grid; gap: 4px; margin-top: var(--s-2); }
+.tour__tabs { position: relative; display: grid; gap: 4px; margin-top: var(--s-2); }
 .tour__tab {
-  text-align: left; border: 0; background: none; cursor: pointer; color: var(--muted); font: 500 var(--t-card)/1.4 var(--font-display);
-  padding: 12px 16px; border-radius: 12px; box-shadow: inset 2px 0 0 var(--line); transition: color var(--m-out) var(--ease), background-color var(--m-out) var(--ease), box-shadow var(--m-out) var(--ease);
+  position: relative; z-index: 1; text-align: left; border: 0; background: none; cursor: pointer; color: var(--muted); font: 500 var(--t-card)/1.4 var(--font-display);
+  padding: 12px 16px; border-radius: 12px; box-shadow: inset 2px 0 0 var(--line);
+  transition: color var(--m-out) var(--ease), background-color var(--m-out) var(--ease), box-shadow var(--m-out) var(--ease), scale var(--m-press) var(--ease);
 }
-.tour__tab[data-active] { color: var(--ink); background: var(--surface); box-shadow: inset 2px 0 0 var(--stop), 0 0 0 1px var(--line); }
+.tour__tab[data-active] { color: var(--ink); box-shadow: inset 2px 0 0 transparent; }
+.tour__tabs:not(:has(> .tour__ind)) .tour__tab[data-active] { background: var(--surface); box-shadow: inset 2px 0 0 var(--stop), 0 0 0 1px var(--line); }
+.tour__tab:active { scale: 0.985; }
 @media (hover: hover) and (pointer: fine) { .tour__tab:hover { color: var(--ink); } }
+.tour__ind {
+  position: absolute; z-index: 0; left: 0; top: 0; width: var(--active-tab-width); height: var(--active-tab-height);
+  translate: var(--active-tab-left) var(--active-tab-top); border-radius: 12px; pointer-events: none;
+  background: var(--surface); box-shadow: inset 2px 0 0 var(--stop), 0 0 0 1px var(--line);
+  transition: translate 420ms var(--ease-glide), width 420ms var(--ease-glide), height 420ms var(--ease-glide);
+}
+@media (prefers-reduced-motion: reduce) { .tour__ind { transition: none; } .tour__tab:active { scale: none; } }
 .tour__panel { margin-top: var(--s-5); display: grid; gap: var(--s-3); justify-items: start; color: var(--ink-2); max-width: 48ch; }
 .tour__panel[hidden] { display: none; }
 @media (max-width: 1023px) { .tour__link { display: inline-block; padding-block: 11px; background-origin: content-box; } }
@@ -1050,13 +1236,19 @@ html:lang(bn) .tg__msg--bot ol { list-style: bengali; }
 /* the narrowest phones wrap the chat onto more lines */
 @media (max-width: 359px) { .tour__frame:has(.screen--tg) { min-height: 776px; } }
 
-/* for banks and wallets: the inverse band, three linked cards with small working visuals */
+/* for banks and wallets: the inverse band, three linked cards with small working visuals. Each card is as
+   tall as what it holds: a band of light over its picture, then its words; a row's cards match heights. */
 .biz__cards { margin-top: var(--s-7); align-items: stretch; min-height: 0; }
 .biz-card {
   display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; border-radius: var(--radius-lg); overflow: hidden;
   background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); text-decoration: none; border: 1px solid transparent;
 }
-.biz-card__panel { position: relative; min-height: 200px; display: grid; place-items: end center; padding: 28px 28px 0; overflow: hidden; background: linear-gradient(165deg, #1b2d60, #0d1838); }
+.biz-card__panel { position: relative; display: grid; place-items: end center; padding: clamp(32px, 3.4vw, 48px) 28px 0; overflow: hidden; background: linear-gradient(165deg, #1b2d60, #0d1838); }
+/* three across, the cards share the row's lines (subgrid): the pictures end level and the words start level */
+@media (min-width: 1024px) {
+  .biz__cards { row-gap: 0; }
+  .biz__cards > .biz-card { grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+}
 .biz-card__text { display: grid; gap: var(--s-2); padding: var(--s-5) var(--s-6) var(--s-6); }
 .biz-card__text p { color: var(--ink-2); }
 .biz-card__more { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; margin-top: var(--s-2); }
@@ -1120,15 +1312,22 @@ main > section.statement { padding-bottom: 0; }
    over the heading below, nothing else in between */
 main > section#scams { padding-bottom: 0; }
 main > section#inputs { padding-top: var(--strip-space); }
-/* below 1024 the cards keep their own height, so the section must not stretch under the phrases */
-@media (max-width: 1023px) {
-  main > section#scams { min-height: 0; }
-  main > section#scams > .wrap { grid-template-rows: auto auto; }
-}
 main > section.cta { padding: var(--s-7) 0 var(--s-9); }
-.close-type { display: grid; gap: var(--s-5); justify-items: center; text-align: center; }
+.close-type { display: grid; gap: var(--s-5); justify-items: center; text-align: center; --after: 900ms; }
 .close-type__h { font-size: clamp(44px, 5vw + 20px, 96px); }
-.close-type__stop { color: var(--stop); }
+.close-type__stop { display: inline-block; color: var(--stop); }
+/* the closing line's words rise, then its gold stop lands after the last of them: the round stop glides
+   in from a point (English), the danda draws upward (Bangla), as in the logo film; then the line and
+   the button */
+@keyframes stop-land { from { opacity: 0; scale: 0.3; translate: 0 -0.3em; } }
+@keyframes danda-draw { from { scale: 1 0; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.rv:not(.rv-safe) .close-type[data-reveal]:not(.is-in) .close-type__stop { opacity: 0; }
+  html.rv .close-type[data-reveal].is-in .close-type__stop { transform-origin: 50% 80%; animation: stop-land 800ms var(--ease-glide) backwards; animation-delay: calc(var(--n, 4) * 38ms + 560ms); }
+  html.rv:lang(bn) .close-type[data-reveal].is-in .close-type__stop { transform-origin: 50% 92%; animation-name: danda-draw; animation-duration: 560ms; animation-timing-function: var(--ease-snap); }
+  /* the big figure takes a little longer to arrive */
+  html.rv .statement__h[data-reveal].is-in .wd__i { animation-duration: 1150ms; }
+}
 .close-type__line { color: var(--muted); font-size: clamp(20px, 1vw + 10px, 26px); }
 .close-type .btn--xl { margin-top: var(--s-4); }
 footer.closing { height: auto; min-height: 0; padding: var(--s-8) 0 calc(18px + var(--bar)); }
@@ -1584,6 +1783,13 @@ html:lang(bn) .biz-sec__lead { line-height: 1.8; }
 @media (max-width: 639px) { .nf__cols { grid-template-columns: minmax(0, 1fr); } }
 } /* @layer components */
 
-/* Set outside the layer: Tailwind's own .grid utility outranks it. On a tablet the hero is a column
-   whose picture takes the height the text leaves. */
-@media (min-width: 640px) and (max-width: 1023px) { .hero__grid { display: flex; } }
+/* Set outside the layer: Tailwind's own .grid utility outranks it. Stacked (a tablet, or a wide screen
+   held upright) the hero is a column: its words, then its picture. */
+@media (min-width: 640px) and (max-width: 1023px), (min-width: 1024px) and (orientation: portrait) { .hero__grid { display: flex; } }
+
+/* the business band's ground is its ::before (see "the product windows settle"); .ground-inverse paints
+   grounds outside the layer, so its section is cleared here */
+#business.ground-inverse { background: transparent; }
+
+/* the hero card's score counts in whole numbers (hero-score) */
+@property --score { syntax: "<integer>"; inherits: false; initial-value: 0; }

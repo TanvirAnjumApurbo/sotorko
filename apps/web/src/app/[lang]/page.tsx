@@ -6,6 +6,7 @@ import { HeroCollage } from "@/components/home/hero-collage";
 import { InputsTour } from "@/components/home/inputs-tour";
 import { Moment } from "@/components/home/moment";
 import { Arrow, CheckIcon, VerdictIcon } from "@/components/icons";
+import { Words, wordCount } from "@/components/motion/words";
 import { DeskMini, WalletMini, WaveMini } from "@/components/previews/minis";
 import { getDemo } from "@/data/demos";
 import { cn } from "@/lib/cn";
@@ -23,9 +24,13 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   };
 }
 
-/* Home page. The hero, the checker, the scams and the bank band keep to whole screens; the other sections
-   are only as tall as their content. #business is the one contrasting band. Animation modules: marquee-row
-   (the phrases scammers write, last row of #scams) and liquid-type (the problem figure, #problem). */
+/* Home page. The hero and the checker keep to one screen on a wide layout (at most 920px, so nothing in
+   them stretches on a tall screen); every other section is only as tall as its content, and each card is
+   as tall as what it holds. #business is the one contrasting band. Animation modules: marquee-row
+   (the phrases scammers write, last row of #scams) and liquid-type (the problem figure, #problem). The
+   motion layer (globals.css): headings in <Words> rise out of their masks and [data-reveal] blocks come in
+   each time they come on screen, either way (components/motion/reveals.tsx), and the product windows
+   settle with the scroll. */
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang: raw } = await params;
   const lang = raw as Lang;
@@ -43,15 +48,13 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <div className="hero-text grid hero__grid">
               <div className="hero__text span-5">
                 <h1 id="hero-h" className="hero__h1">
-                  <span className="h1-mask">
-                    <span>
-                      {h.hero.h1.map((part) => (
-                        <Fragment key={part.text}>
-                          <span className={cn("hero__h1-part", part.mark && "hero__h1-mark")}>{part.text}</span>{" "}
-                        </Fragment>
-                      ))}
-                    </span>
-                  </span>
+                  {h.hero.h1.map((part, i) => (
+                    <Fragment key={part.text}>
+                      <span className={cn("hero__h1-part", part.mark && "hero__h1-mark")}>
+                        <Words parts={[part.text]} start={wordCount(h.hero.h1.slice(0, i).map((p) => p.text))} />
+                      </span>{" "}
+                    </Fragment>
+                  ))}
                 </h1>
                 <p className="hero__lead" data-enter-up style={{ ["--i" as string]: 0 }}>
                   {h.hero.lead}
@@ -79,11 +82,11 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         {/* 2 · the product big: the checker itself */}
         <section id="try" aria-labelledby="try-h">
           <div className="wrap">
-            <div className="grid head-row">
+            <div className="grid head-row" data-reveal>
               <h2 id="try-h" className="t-h2 span-5">
-                {h.try.h2}
+                <Words parts={[h.try.h2]} />
               </h2>
-              <div className="span-6 cs-7 head-row__side">
+              <div className="span-6 cs-7 head-row__side rv-up">
                 <p>{h.try.p}</p>
                 <a className="link" href={href(lang, "check/")}>
                   {h.try.link}
@@ -99,18 +102,18 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         {/* 3 · the problem, one figure set huge (liquid-type moment) */}
         <section id="problem" className="statement fit" aria-labelledby="problem-h">
           <div className="wrap grid">
-            <h2 id="problem-h" className="statement__h">
+            <h2 id="problem-h" className="statement__h" data-reveal>
               <Moment id="liquid-type" as="span" className="mo-lt__type statement__big" opts={{ strength: 1 }}>
-                {h.problem.big}
+                <Words parts={[h.problem.big]} />
               </Moment>
             </h2>
-            <p className="statement__line">
+            <p className="statement__line rv-up" data-reveal>
               {h.problem.line}
               <a href={href(lang, "about/#src-1")} className="fn" aria-label={`${t.footer.sources} 1`}>
                 {n(1)}
               </a>
             </p>
-            <div className="statement__side">
+            <div className="statement__side rv-up" data-reveal style={{ ["--k" as string]: 1 }}>
               <p className="statement__facts">
                 {h.problem.facts.map((f, i) => (
                   <span key={i}>
@@ -127,22 +130,22 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </section>
 
         {/* 4 · what it catches: four cards, then the phrases scammers write (marquee-row moment) */}
-        <section id="scams" className="g2" aria-labelledby="scams-h">
+        <section id="scams" className="fit" aria-labelledby="scams-h">
           <div className="wrap">
             <div className="group">
-              <h2 id="scams-h" className="t-h2 scams__h">
-                {h.scams.h2} <span className="muted">{h.scams.h2muted}</span>
+              <h2 id="scams-h" className="t-h2 scams__h" data-reveal>
+                <Words parts={[h.scams.h2, { text: h.scams.h2muted, className: "muted" }]} />
               </h2>
               <div className="grid scams__row">
-                {h.scams.cards.slice(0, 2).map((c) => (
-                  <ScamCard key={c.title} c={c} lang={lang} />
+                {h.scams.cards.slice(0, 2).map((c, i) => (
+                  <ScamCard key={c.title} c={c} lang={lang} k={i} />
                 ))}
               </div>
             </div>
             <div className="group">
               <div className="grid scams__row">
-                {h.scams.cards.slice(2).map((c) => (
-                  <ScamCard key={c.title} c={c} lang={lang} />
+                {h.scams.cards.slice(2).map((c, i) => (
+                  <ScamCard key={c.title} c={c} lang={lang} k={i} />
                 ))}
               </div>
               <Moment id="marquee-row" opts={{ speed: 34, gap: 40 }} className="scams__marquee" label={h.scams.marqueeLabel}>
@@ -164,23 +167,23 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </section>
 
         {/* 6 · for banks and wallets: the page's one contrasting band */}
-        <section id="business" className="ground-inverse" aria-labelledby="biz-h">
+        <section id="business" className="ground-inverse fit" aria-labelledby="biz-h">
           <div className="wrap">
-            <div className="grid head-row">
+            <div className="grid head-row" data-reveal>
               <h2 id="biz-h" className="t-h2 span-5">
-                {h.business.h2}
+                <Words parts={[h.business.h2]} />
               </h2>
-              <div className="span-6 cs-7 head-row__side">
+              <div className="span-6 cs-7 head-row__side rv-up">
                 <p>{h.business.p}</p>
                 <a className="link" href={href(lang, "business/")}>
                   {h.business.link}
                 </a>
               </div>
             </div>
-            <div className="grid biz__cards fill">
+            <div className="grid biz__cards">
               {h.business.cards.map((c, i) => (
-                <a key={c.title} href={href(lang, c.href)} className="biz-card card card-link span-4">
-                  <div className="biz-card__panel" aria-hidden="true">
+                <a key={c.title} href={href(lang, c.href)} className="biz-card card card-link span-4" style={{ ["--k" as string]: i }}>
+                  <div className="biz-card__panel" aria-hidden="true" data-reveal="0.8">
                     {i === 0 && <WalletMini t={t} />}
                     {i === 1 && <WaveMini t={t} lang={lang} />}
                     {i === 2 && <DeskMini t={t} lang={lang} />}
@@ -203,11 +206,13 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <section id="faq" className="fit" aria-labelledby="faq-h">
           <div className="wrap grid faq">
             <div className="span-5 faq__left">
-              <h2 id="faq-h" className="t-h2">
-                {h.faq.h2}
+              <h2 id="faq-h" className="t-h2" data-reveal>
+                <Words parts={[h.faq.h2]} />
               </h2>
-              <p>{h.faq.p}</p>
-              <a className="link" href={href(lang, "privacy/")}>
+              <p className="rv-up" data-reveal>
+                {h.faq.p}
+              </p>
+              <a className="link rv-up" href={href(lang, "privacy/")} data-reveal style={{ ["--k" as string]: 1 }}>
                 {h.faq.link}
               </a>
               <KeepCard t={t} />
@@ -231,17 +236,19 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   );
 }
 
-function ScamCard({ c, lang }: { c: { title: string; body: string; sms: string; mark: string; latin: boolean; from: string }; lang: Lang }) {
+/* A card whose message rises from its lit panel once the message is on screen, then its scam words are
+   marked and the verdict lands; the second card of a row follows the first (--k). */
+function ScamCard({ c, lang, k }: { c: { title: string; body: string; sms: string; mark: string; latin: boolean; from: string }; lang: Lang; k: number }) {
   const t = getDict(lang);
   const at = c.sms.indexOf(c.mark);
   return (
-    <article className="scam-card span-6 t-span-6">
+    <article className="scam-card span-6 t-span-6" style={{ ["--k" as string]: k }}>
       <div className="scam-card__text">
         <h3 className="t-card">{c.title}</h3>
         <p>{c.body}</p>
       </div>
       <div className="scam-card__panel lit" aria-hidden="true">
-        <div className="scam-card__sms" data-theme="light">
+        <div className="scam-card__sms" data-theme="light" data-reveal="0.4">
           <span className="scam-card__from">
             <span className="scam-card__avatar">+</span>
             <span className="latin">{c.from}</span>
@@ -265,7 +272,7 @@ function ScamCard({ c, lang }: { c: { title: string; body: string; sms: string; 
 function KeepCard({ t }: { t: ReturnType<typeof getDict> }) {
   const k = t.home.faq.keep;
   return (
-    <div className="keep lit" role="img" aria-label={k.alt}>
+    <div className="keep lit" role="img" aria-label={k.alt} data-reveal="0.7">
       <div className="keep__card" data-theme="light" data-ui="record">
         <div className="keep__top">
           <span>{k.label}</span>
