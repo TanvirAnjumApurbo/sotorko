@@ -10,6 +10,7 @@ Check a message, screenshot, phone number or link **before** you send money or s
 
 <br>
 
+[![Live site: sotorko-six.vercel.app](https://img.shields.io/badge/Live_site-sotorko--six.vercel.app-C8A45D?style=for-the-badge&labelColor=0B1530)](https://sotorko-six.vercel.app)
 [![Telegram: @SotorkoBot](https://img.shields.io/badge/Telegram-@SotorkoBot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/SotorkoBot)
 ![Languages: Bangla and English](https://img.shields.io/badge/Languages-Bangla_%7C_English-C8A45D?style=for-the-badge)
 ![Free for people](https://img.shields.io/badge/Price-Free_for_people-137A48?style=for-the-badge)
@@ -17,7 +18,7 @@ Check a message, screenshot, phone number or link **before** you send money or s
 ![UN SDG 8.10](https://img.shields.io/badge/UN_SDG-8.10-A21942?style=flat-square)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0B1530?style=flat-square)](LICENSE)
 
-[About](#about) · [Screenshots](#screenshots) · [Features](#features) · [Telegram](#telegram) · [Run locally](#run-locally)
+**[Open the live site](https://sotorko-six.vercel.app)** · [About](#about) · [Screenshots](#screenshots) · [Features](#features) · [Telegram](#telegram) · [Run locally](#run-locally)
 
 </div>
 
