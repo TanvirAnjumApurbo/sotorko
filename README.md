@@ -100,7 +100,8 @@ Claude Code was used on this project, and ElevenLabs was used for voice.
 
 Sotorko is built with Next.js, React, TypeScript, Tailwind CSS, Base UI, Motion, Sonner, input-otp, Recharts,
 next-themes, class-variance-authority, clsx, ESLint and PostCSS. Fonts: Sora, Manrope, Anek Bangla and Noto Sans
-Bengali (SIL Open Font License). The Telegram icon is from Simple Icons (CC0).
+Bengali (SIL Open Font License). The Telegram icon is from Simple Icons (CC0). The moving phrase row and the
+rippling headline come from [Taste Skill](https://github.com/Leonxlnx/taste-skill) (MIT).
 
 ## License
 
