@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return { title: { absolute: t.business.metaTitle }, description: t.business.metaDescription };
 }
 
-// The partner API contract for the transfer check.
+// Example request and response shown in the API section.
 const REQUEST = `POST /v1/partner/check/transfer
 X-API-Key: sk_live_••••••••3f9a
 

@@ -2,7 +2,7 @@
   "name": "sotorko-web",
   "version": "0.1.0",
   "private": true,
-  "description": "Sotorko (সতর্ক): a Bangla-first scam checker for mobile money users. Frontend prototype with sample data.",
+  "description": "Sotorko (সতর্ক): a Bangla-first scam checker for mobile money users. Frontend preview with sample data.",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -23,7 +23,6 @@
     "motion": "14.14.0",
     "next": "16.4.6",
     "next-themes": "0.4.6",
-    "qrcode.react": "4.2.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "recharts": "3.11.3",

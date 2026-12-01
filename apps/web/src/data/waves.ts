@@ -1,5 +1,4 @@
-// Demo scam waves for the campaign radar. In the real product the radar job groups scam and
-// suspicious checks every 15 minutes with HDBSCAN; here the waves are prepared, with masked examples.
+// Sample scam waves, with masked examples.
 
 import type { Category } from "./demos";
 

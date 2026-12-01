@@ -336,7 +336,7 @@ function Outcome({ c, variant }: { c: C; variant: Variant }) {
   return null;
 }
 
-/** The analysis: the real pipeline's steps tick off while the gold stop pulses. */
+/** The progress steps tick off while the gold stop pulses. */
 function Analysis({ c, variant }: { c: C; variant: Variant }) {
   const { t } = useI18n();
   const kind = c.demo?.kind ?? c.kind;

@@ -28,7 +28,6 @@ export function SiteHeader() {
     { key: "check", label: t.nav.check, to: isHome ? "#try" : href(lang, "check/"), mega: "check", current: pathname.includes("/check") || pathname.includes("/result") },
     { key: "business", label: t.nav.business, to: isHome ? "#business" : href(lang, "business/"), mega: "business", current: /\/(business|wallet|dashboard)/.test(pathname) },
     { key: "alerts", label: t.nav.alerts, to: href(lang, "alerts/"), current: pathname.includes("/alerts") },
-    { key: "technology", label: t.nav.technology, to: isHome ? "#technology" : href(lang, "how-it-works/"), current: pathname.includes("/how-it-works") },
     { key: "faq", label: t.nav.faq, to: isHome ? "#faq" : `/${lang}/#faq`, current: false },
   ];
 

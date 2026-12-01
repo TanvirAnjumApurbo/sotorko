@@ -15,7 +15,7 @@ function stepsFor(kind: Kind): number {
 const squash = (s: string) => s.replace(/\s+/g, " ").trim().toLowerCase();
 
 /** Match typed input to a prepared demo. Anything else is the user's own input, which this static
- *  prototype does not analyse. */
+ *  preview does not analyse. */
 function matchDemo(kind: Kind, value: string): Demo | undefined {
   const v = squash(value);
   if (!v) return undefined;
@@ -103,7 +103,7 @@ export function useChecker(initialKind: Kind = "message") {
     }
   };
 
-  /** Your own image: the prototype can't read it. */
+  /** Your own image: the preview can't read it. */
   const ownImage = () => {
     clear();
     setShot(null);

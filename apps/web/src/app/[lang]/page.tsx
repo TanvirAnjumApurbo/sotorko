@@ -4,7 +4,6 @@ import { Checker } from "@/components/checker/checker";
 import { HeroCollage } from "@/components/home/hero-collage";
 import { InputsTour } from "@/components/home/inputs-tour";
 import { Moment } from "@/components/home/moment";
-import { PipelineDiagram } from "@/components/home/pipeline-diagram";
 import { Arrow, CheckIcon, VerdictIcon } from "@/components/icons";
 import { getDemo } from "@/data/demos";
 import { WAVES } from "@/data/waves";
@@ -53,7 +52,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                     {t.nav.cta}
                     <Arrow />
                   </a>
-                  <a className="btn btn--secondary" href="#technology">
+                  <a className="btn btn--secondary" href="#try">
                     {h.hero.secondary}
                   </a>
                 </div>
@@ -98,7 +97,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             </h2>
             <p className="statement__line">
               {h.problem.line}
-              <a href="#src-1" className="fn" aria-label={`${t.footer.sources} 1`}>
+              <a href={href(lang, "about/#src-1")} className="fn" aria-label={`${t.footer.sources} 1`}>
                 {n(1)}
               </a>
             </p>
@@ -107,7 +106,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                 {h.problem.facts.map((f, i) => (
                   <span key={i}>
                     {f.text}
-                    <a href={`#src-${f.src}`} className="fn" aria-label={`${t.footer.sources} ${f.src}`}>
+                    <a href={href(lang, `about/#src-${f.src}`)} className="fn" aria-label={`${t.footer.sources} ${f.src}`}>
                       {n(f.src)}
                     </a>{" "}
                   </span>
@@ -155,27 +154,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </div>
         </section>
 
-        {/* 6 · how it decides (diagram card with pulses) */}
-        <section id="technology" aria-labelledby="tech-h">
-          <div className="wrap">
-            <div className="grid head-row">
-              <h2 id="tech-h" className="t-h2 span-5">
-                {h.tech.h2}
-              </h2>
-              <div className="span-6 cs-7 head-row__side">
-                <p>{h.tech.p}</p>
-                <a className="link" href={href(lang, "how-it-works/")}>
-                  {h.tech.link}
-                </a>
-              </div>
-            </div>
-            <div className="fill tech__frame">
-              <PipelineDiagram />
-            </div>
-          </div>
-        </section>
-
-        {/* 7 · for banks and wallets: the page's one contrasting band */}
+        {/* 6 · for banks and wallets: the page's one contrasting band */}
         <section id="business" className="ground-inverse" aria-labelledby="biz-h">
           <div className="wrap">
             <div className="grid head-row">
@@ -211,7 +190,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </div>
         </section>
 
-        {/* 8 · questions (the calm section): every answer open */}
+        {/* 7 · questions (the calm section): every answer open */}
         <section id="faq" aria-labelledby="faq-h">
           <div className="wrap grid faq">
             <div className="span-5 faq__left">

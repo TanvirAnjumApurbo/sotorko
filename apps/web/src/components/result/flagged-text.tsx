@@ -6,7 +6,7 @@ import { bnDigits } from "@/lib/format";
 
 type Seg = { text: string; flag?: number };
 
-/** Split a message into plain runs and the runs a rule fired on (each phrase once, in text order). */
+/** Split a message into plain runs and flagged runs (each phrase once, in text order). */
 export function segment(text: string, flags: Flag[]): Seg[] {
   const hits = flags
     .map((f, i) => ({ i, at: f.phrase ? text.indexOf(f.phrase) : -1, len: f.phrase?.length ?? 0 }))

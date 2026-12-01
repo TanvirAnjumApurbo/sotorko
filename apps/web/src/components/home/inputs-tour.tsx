@@ -1,7 +1,6 @@
 "use client";
 
 import { Tabs } from "@base-ui/react/tabs";
-import { QRCodeSVG } from "qrcode.react";
 import { useState } from "react";
 import { Logo } from "@/components/brand/logo";
 import { TelegramMark } from "@/components/icons";
@@ -174,7 +173,8 @@ export function InputsTour() {
           </div>
         </div>
         <div className="tg__qr">
-          <QRCodeSVG value={telegramUrl} size={112} bgColor="#ffffff" fgColor="#0b1530" level="M" marginSize={2} title={s.qrLabel} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/telegram-qr.png" alt={s.qrLabel} width={420} height={450} loading="lazy" />
           <p className="t-small">{s.qrLabel}</p>
           <p className="t-label muted">{s.botStatus}</p>
         </div>

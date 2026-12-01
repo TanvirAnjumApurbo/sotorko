@@ -30,3 +30,6 @@ next-env.d.ts
 *.log
 .DS_Store
 Thumbs.db
+
+# original images; the site uses the smaller web copies
+/apps/web/public/SotorkoBot.png

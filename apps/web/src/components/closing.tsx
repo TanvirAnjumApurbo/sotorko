@@ -64,7 +64,6 @@ export function Closing({ lang, close = true }: { lang: Lang; close?: boolean })
                     {t.common.helpline.emergency} <span className="num">{lang === "bn" ? "৯৯৯" : SITE.helplines.emergency}</span>
                   </a>
                 </li>
-                <li className="muted t-small foot__provider">{t.common.helpline.provider}</li>
               </ul>
             </div>
           </div>
@@ -72,20 +71,6 @@ export function Closing({ lang, close = true }: { lang: Lang; close?: boolean })
           <div className="foot__legal">
             <p>{t.footer.legal}</p>
             <p>{t.footer.demo}</p>
-            <details className="foot__sources">
-              <summary>{t.footer.sources}</summary>
-              <ol>
-                {t.sources.map((s) => (
-                  <li key={s.id} id={`src-${s.id}`}>
-                    <a className="foot__link" href={s.href} target="_blank" rel="noopener noreferrer">
-                      {s.label}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </details>
-            <p>{t.footer.ai}</p>
-            <p>{t.footer.trademarks}</p>
           </div>
         </div>
       </div>

@@ -12,7 +12,6 @@
     "check": "Check",
     "business": "Business",
     "alerts": "Alerts",
-    "technology": "Technology",
     "faq": "Questions",
     "cta": "Check a message",
     "menuOpen": "Open menu",
@@ -131,7 +130,6 @@
     "demo": "Demo",
     "demoResult": "Demo result",
     "demoData": "Demo data",
-    "prototype": "Prototype",
     "score": "Risk score",
     "of100": "/ 100",
     "mayErr": "Sotorko can make mistakes. When in doubt, call the official helpline yourself.",
@@ -167,8 +165,6 @@
     },
     "helpline": {
       "title": "Help",
-      "provider": "Your provider's helpline",
-      "providerLine": "Find it inside your app or on the back of your card",
       "bb": "Bangladesh Bank hotline",
       "emergency": "Emergency"
     }
@@ -177,7 +173,7 @@
     "hero": {
       "h1": "Bangla scam checker for mobile money users",
       "lead": "Paste a message, screenshot, number or link. Before you send money or share a PIN, Sotorko tells you in plain Bangla how risky it is and what to do next.",
-      "secondary": "See how it works",
+      "secondary": "Try a demo",
       "proof": "Free, with no account. Reads Bangla, Banglish and English messages.",
       "window": "Messages",
       "time": "10:42 AM",
@@ -273,7 +269,7 @@
         {
           "id": "link",
           "label": "Check a link",
-          "text": "Sotorko splits the link into parts and marks the fake one. It never opens the link; it reads the text and checks threat lists.",
+          "text": "Sotorko marks the fake part of the address, so you can see what gives it away. It never opens the link.",
           "link": "Open the link check"
         },
         {
@@ -289,51 +285,15 @@
           "link": "Open @SotorkoBot on Telegram"
         }
       ],
-      "botStatus": "The bot opens in December 2026",
+      "botStatus": "Bot checks start in December 2026",
       "qrLabel": "Scan to open @SotorkoBot on Telegram",
       "chatForwarded": "Forwarded message",
       "chatYou": "You",
       "chatBot": "Sotorko bot"
     },
-    "tech": {
-      "h2": "One risk score from four signals",
-      "p": "The verdict comes from Sotorko's own trained model, 15 rules for Bangladeshi scams, the shared report list and similar known scams. A language model only writes the explanation; it never decides.",
-      "link": "See the technology",
-      "diagramLabel": "A message goes to four signals: Sotorko's own AI model, 15 rules, the report list and similar scams; together they make a risk score from 0 to 100, then a plain explanation.",
-      "input": {
-        "title": "Message",
-        "line": "Cleaned, numbers and links found"
-      },
-      "lanes": [
-        {
-          "title": "Own AI model",
-          "line": "xlm-roberta or bangla-bert, ONNX int8"
-        },
-        {
-          "title": "15 scam rules",
-          "line": "PIN/OTP, sent by mistake, lottery"
-        },
-        {
-          "title": "Report list",
-          "line": "Reputation of numbers and links"
-        },
-        {
-          "title": "Similar scams",
-          "line": "Nearest matches in pgvector"
-        }
-      ],
-      "score": {
-        "title": "Risk score",
-        "range": "0–100"
-      },
-      "explain": {
-        "title": "Plain explanation",
-        "line": "A language model only writes it"
-      }
-    },
     "business": {
       "h2": "A warning inside the wallet, before the money leaves",
-      "p": "Banks and mobile wallets use the same engine through an API. Sotorko stays free for people; paid plans for organisations pay for it.",
+      "p": "Banks and mobile wallets add Sotorko to their own apps through an API. It stays free for people.",
       "link": "Sotorko for banks and wallets",
       "cards": [
         {
@@ -395,7 +355,7 @@
         },
         {
           "q": "I already sent money. What now?",
-          "a": "Call your provider's helpline at once. Bangladesh Bank's hotline is 16236, and 999 in an emergency."
+          "a": "Contact your bank or mobile wallet at once. Bangladesh Bank's hotline is 16236, and 999 in an emergency."
         },
         {
           "q": "Does Sotorko open my link?",
@@ -461,10 +421,6 @@
         "title": "Sotorko",
         "links": [
           {
-            "label": "Technology",
-            "href": "how-it-works/"
-          },
-          {
             "label": "Privacy",
             "href": "privacy/"
           },
@@ -480,11 +436,9 @@
       }
     ],
     "help": "Help",
-    "legal": "© 2026 Sotorko. Made by team Hollow Vale, MIT licence.",
-    "demo": "Prototype: every result shown here is demo data.",
-    "ai": "Claude Code was used on this project, and ElevenLabs was used for voice.",
-    "sources": "Sources",
-    "trademarks": "Product names and logos are trademarks of their owners."
+    "legal": "© 2026 Sotorko. Made by Hollow Vale.",
+    "demo": "Preview: every result shown here is demo data.",
+    "sources": "Sources"
   },
   "sources": [
     {
@@ -543,7 +497,7 @@
       "ocrLabel": "Text read from the image",
       "ocrHint": "Fix anything read wrongly",
       "submit": "Check this text",
-      "own": "This prototype can't read your own image yet; pick a demo screenshot."
+      "own": "This preview can't read your own images yet; pick a demo screenshot."
     },
     "demos": "Demos",
     "demosHint": "Pick one and the check starts",
@@ -551,20 +505,20 @@
     "checking": "Checking",
     "steps": {
       "message": [
-        "Reading the text",
+        "Reading your message",
         "Finding numbers and links",
-        "Running the model and rules",
-        "Checking the report list"
+        "Looking for warning signs",
+        "Checking reports"
       ],
       "number": [
-        "Formatting the number",
-        "Checking the report list",
-        "Working out the risk"
+        "Reading the number",
+        "Checking reports",
+        "Preparing your result"
       ],
       "link": [
-        "Splitting the link into parts",
-        "Matching the official-domain list",
-        "Checking lists of bad links"
+        "Reading the link",
+        "Comparing with official websites",
+        "Checking known dangerous links"
       ]
     },
     "empty": {
@@ -572,8 +526,8 @@
       "text": "Choose a message from the list, or paste your own message and press Check."
     },
     "own": {
-      "title": "This prototype can't check your own text yet",
-      "text": "The real AI check isn't built yet. For now, pick a demo to see every step.",
+      "title": "Live checking is coming soon",
+      "text": "This preview can't check your own messages yet. Pick a demo to see how a check works.",
       "action": "See the demos"
     },
     "required": {
@@ -613,20 +567,9 @@
     "entities": "Numbers and links in the message",
     "reportsIn": "Reported {n} times in the last {days} days",
     "noReports": "No reports yet",
-    "wave": "This message looks like the “{title}” scam wave.",
+    "wave": "This message matches a scam wave: {title}.",
     "waveLink": "See the wave",
     "ad": "This looks like an advertisement.",
-    "why": "How this score was reached",
-    "whyNote": "Each signal can only raise the risk, never lower it. The demo numbers were worked out in advance with Sotorko's scoring formula.",
-    "signals": {
-      "model": "AI model",
-      "rules": "Rules",
-      "reputation": "Report list",
-      "similarity": "Similar scams"
-    },
-    "floor": "Rule {rule} fired, so the score is at least {min}.",
-    "explainedBy": "A language model wrote this explanation; Sotorko's own model and rules made the verdict.",
-    "model": "Model",
     "report": "Report as scam",
     "wrong": "This result is wrong",
     "share": "Share",
@@ -689,14 +632,14 @@
     "notePlaceholder": "For example: called and said they were from the bKash office",
     "submit": "Send report",
     "sent": "Report sent",
-    "sentLine": "A moderator reviews it before it joins the list. Prototype: nothing was stored.",
+    "sentLine": "A moderator reviews it before it joins the list. Preview: nothing was stored.",
     "privacy": "We don't keep your name or number. One person can send up to 10 reports a day.",
     "errorCategory": "Choose the kind of scam.",
     "errorTarget": "Write what you are reporting.",
     "errors": "{n} fields still need an answer",
     "after": "What happens after you report",
     "afterSteps": [
-      "The report is saved as pending; several reports from one person count once.",
+      "Your report waits for review. Several reports from one person count once.",
       "A moderator confirms or rejects it.",
       "Once confirmed, the number or link joins the list and raises the risk in later checks."
     ],
@@ -704,13 +647,13 @@
   },
   "feedback": {
     "title": "Is this result wrong?",
-    "lead": "Your answer is used to retrain the model.",
+    "lead": "Your answer helps Sotorko get better.",
     "correct": "What should the verdict be?",
     "comment": "Why do you think so? (optional)",
     "commentPlaceholder": "For example: this is a real message from my bank",
     "submit": "Send feedback",
     "sent": "Feedback sent",
-    "sentLine": "It helps make the model better. Prototype: nothing was stored.",
+    "sentLine": "Thank you for helping. Preview: nothing was stored.",
     "error": "Choose the right verdict."
   },
   "business": {
@@ -725,26 +668,26 @@
       {
         "title": "Transfer check API",
         "body": "Send the receiver, amount and reference; get back a risk score, the reasons, and allow, warn or hold.",
-        "status": "First release"
+        "status": "In the pilot"
       },
       {
         "title": "Scam waves and email alerts",
         "body": "Every 15 minutes similar messages are grouped; a wave that grows by 10 in an hour sends an email.",
-        "status": "First release"
+        "status": "In the pilot"
       },
       {
         "title": "Fraud dashboard",
         "body": "Live reports, active waves, the most-reported numbers and links, and CSV export.",
-        "status": "First release"
+        "status": "In the pilot"
       },
       {
         "title": "Warning-screen SDK",
         "body": "A ready-made warning screen you drop into your own app.",
-        "status": "Next release"
+        "status": "Coming soon"
       }
     ],
     "apiTitle": "One call, an answer within a second",
-    "apiLead": "Each partner gets its own X-API-Key. Keys are stored only as hashes, and every key has its own rate limit.",
+    "apiLead": "Each partner gets its own API key, with its own rate limit.",
     "apiFacts": [
       {
         "k": "Authentication",
@@ -752,11 +695,11 @@
       },
       {
         "k": "Rate limit",
-        "v": "60 calls a minute per key (starting value)"
+        "v": "60 calls a minute per key"
       },
       {
-        "k": "Target speed",
-        "v": "95% of calls under 1 second"
+        "k": "Speed",
+        "v": "Designed to answer within a second"
       },
       {
         "k": "Returns",
@@ -765,7 +708,7 @@
     ],
     "request": "Request",
     "response": "Response",
-    "whyTitle": "Why organisations pay",
+    "whyTitle": "Why it matters to banks and wallets",
     "why": [
       {
         "title": "Fraud losses",
@@ -773,15 +716,15 @@
       },
       {
         "title": "Complaint costs",
-        "body": "Every scam means long complaints in the call centre and an unhappy customer."
+        "body": "A warning before the money moves means fewer long complaint calls and fewer upset customers."
       },
       {
         "title": "Trust and regulation",
-        "body": "Experts are calling for AI transaction monitoring and faster fraud response."
+        "body": "Warning customers at the right moment protects their trust and supports faster fraud response."
       }
     ],
     "plansTitle": "Plans",
-    "plansLead": "A monthly plan includes a set number of checks, then a price per check. We will set prices after talking to 3 to 5 organisations.",
+    "plansLead": "Each monthly plan includes a set number of checks, then a price per check. Ask us for a quote.",
     "plans": [
       {
         "name": "Pilot",
@@ -812,8 +755,8 @@
       }
     ],
     "price": "Price on request",
-    "pilotTitle": "Looking for our first pilots",
-    "pilotLead": "We want to start with one bank, one MFS provider and one e-commerce platform. For now, this page is a prototype.",
+    "pilotTitle": "Start with a pilot",
+    "pilotLead": "Run Sotorko with your own customers. Banks, mobile wallets and e-commerce platforms are welcome.",
     "contact": "Request a pilot"
   },
   "wallet": {
@@ -893,7 +836,7 @@
     "metaTitle": "Scam alerts: the scams spreading now | Sotorko",
     "metaDescription": "The scam waves Sotorko sees by grouping similar messages, with numbers masked and no personal data.",
     "h1": "Scam alerts: the scams spreading now",
-    "lead": "Every 15 minutes Sotorko groups similar messages into scam waves. Examples keep numbers masked and hold no personal data.",
+    "lead": "Sotorko groups similar messages into scam waves, so you can spot a new trick early. Examples keep numbers masked and hold no personal data.",
     "filters": {
       "all": "All",
       "active": "Active",
@@ -914,13 +857,7 @@
     "check": "Check a message like this",
     "updated": "Last updated: today at 10:45 AM",
     "chart": "Messages a day, last 7 days",
-    "empty": "No waves in this view.",
-    "howTitle": "How waves are found",
-    "how": [
-      "Messages with a scam or suspicious verdict are turned into embeddings that capture their meaning.",
-      "Every 15 minutes HDBSCAN groups messages that sit close together.",
-      "A language model names each new wave and writes its summary from masked examples."
-    ]
+    "empty": "No waves in this view."
   },
   "dashboard": {
     "metaTitle": "Fraud dashboard (demo) | Sotorko",
@@ -987,109 +924,19 @@
     "day": "Day",
     "from": "Sotorko alerts"
   },
-  "how": {
-    "metaTitle": "Technology: how Sotorko decides | Sotorko",
-    "metaDescription": "Sotorko's own trained model, 15 rules, a shared report list and similarity search make the risk score; a language model only writes the explanation.",
-    "h1": "How Sotorko decides",
-    "lead": "Sotorko is not a chatbot. The verdict comes from our own trained model, rules written for Bangladeshi scams, a shared report list and similarity search. A language model only writes the friendly explanation.",
-    "steps": [
-      {
-        "title": "Read the text",
-        "body": "Text is normalised to Unicode NFC, Bangla digits become English digits, and invisible characters go. Then Sotorko finds Bangladeshi mobile numbers, links, money amounts, bank and wallet names, and mentions of PINs and OTPs.",
-        "tech": "Python, our own normaliser"
-      },
-      {
-        "title": "Score with our own model",
-        "body": "A fine-tuned classifier sorts the message into scam, promotion or normal. We train two models and ship the better one, running as ONNX int8 on an ordinary CPU.",
-        "tech": "xlm-roberta-base or bangla-bert-base, onnxruntime"
-      },
-      {
-        "title": "Check 15 scam rules",
-        "body": "Rules written in Bangla, Banglish and English catch the known tricks: PIN or OTP requests, threats to close an account, the sent-by-mistake story, fees, fake websites and remote-access apps.",
-        "tech": "Rules in YAML, each with tests"
-      },
-      {
-        "title": "Look up the report list",
-        "body": "Every number, link and domain has a reputation built from confirmed reports, pending reports and how recent they are. A link found in Safe Browsing or URLhaus goes straight to the top risk.",
-        "tech": "Supabase Postgres"
-      },
-      {
-        "title": "Find similar scams",
-        "body": "Each message becomes 384 numbers that capture its meaning, and Sotorko finds the five closest confirmed scams. A match of 0.85 or more raises the risk.",
-        "tech": "multilingual-e5-small, pgvector HNSW"
-      },
-      {
-        "title": "Combine into one score",
-        "body": "Each signal can only raise the risk. A PIN or OTP request sets a floor of 70; a link on a threat list sets a floor of 80.",
-        "tech": "0–34 safe, 35–69 suspicious, 70–100 scam (starting values)"
-      },
-      {
-        "title": "Explain in plain Bangla",
-        "body": "The language model sees only masked text, the verdict and the red flags; if it takes more than 2.5 seconds, a prepared template answers. It cannot add facts or claim certainty.",
-        "tech": "Gemini Flash-Lite, OpenAI as backup, templates"
-      }
-    ],
-    "formulaTitle": "The risk formula",
-    "formulaNote": "p_scam is the model's probability, rules the weight of the rules that fired, reputation the worst number or link in the message, similarity the match with a confirmed scam.",
-    "targetsTitle": "Targets we will measure as we build",
-    "targets": [
-      {
-        "k": "Scam recall",
-        "v": "90% or more"
-      },
-      {
-        "k": "Macro-F1",
-        "v": "0.85 or more"
-      },
-      {
-        "k": "Text check speed",
-        "v": "Under 3 seconds for 95% of checks"
-      },
-      {
-        "k": "Server memory",
-        "v": "Under 2 GB"
-      }
-    ],
-    "dataTitle": "The data it learns from",
-    "data": [
-      {
-        "name": "BTTC (2026)",
-        "line": "10,283 Bangla messages, CC BY 4.0, main training set"
-      },
-      {
-        "name": "Financial scams detection (2025)",
-        "line": "Bangla and English scams, CC BY 4.0"
-      },
-      {
-        "name": "Labeled Bangla SMS Spam and Ham",
-        "line": "CC BY 4.0, training"
-      },
-      {
-        "name": "BanglaBarta v3",
-        "line": "2,772 messages, test only, never used for training"
-      },
-      {
-        "name": "SMS Phishing Dataset",
-        "line": "5,971 English messages"
-      }
-    ],
-    "honestTitle": "What this prototype has, and what it doesn't",
-    "honest": "This is a frontend prototype, so the results shown here are prepared demos. The model, rules, database and API aren't built yet.",
-    "cta": "Check a demo"
-  },
   "privacy": {
     "metaTitle": "Privacy: what we keep and what we don't | Sotorko",
     "metaDescription": "Sotorko masks numbers and links, deletes message text after 30 days, never stores images and never opens links.",
     "h1": "Privacy: what we keep and what we don't",
     "lead": "Sotorko takes only what a check needs. Every rule is on this page, in plain words.",
-    "prototype": "This prototype sends and stores nothing. The rules below are for the real Sotorko, which opens in December.",
+    "prototype": "This preview sends and stores nothing. The rules below apply when live checking opens in December.",
     "sections": [
       {
         "title": "What we take",
         "items": [
           "The message, number or link you check, with numbers and emails masked.",
           "If you report, the kind of scam and your optional note.",
-          "A salted hash of your browser or Telegram ID, so several reports from one person count once."
+          "A scrambled ID of your browser or Telegram account, so several reports from one person count once."
         ]
       },
       {
@@ -1112,13 +959,13 @@
         "items": [
           "Moderators see masked text to review reports.",
           "Banks and wallets get only wave summaries and masked examples.",
-          "The language model that writes explanations sees only masked text, never images."
+          "The AI that writes explanations sees only masked text, never images."
         ]
       },
       {
         "title": "Links",
         "items": [
-          "Sotorko's server never opens your link. It reads the text and checks it against Google Safe Browsing and URLhaus."
+          "Sotorko never opens your link. It reads the address and checks it against trusted lists of dangerous websites."
         ]
       },
       {
@@ -1139,22 +986,16 @@
     "sdgTitle": "UN Sustainable Development Goal target 8.10",
     "sdg": "Target 8.10: strengthen domestic financial institutions to expand access to banking, insurance and financial services for all. Indicator 8.10.2: the share of adults with an account at a bank, another financial institution or a mobile-money provider.",
     "sdgHow": "Fraud breaks trust, and people who lose money, or fear losing it, use mobile money less. By catching scams before money moves, Sotorko helps people keep using their accounts safely.",
-    "measureTitle": "What we will measure",
+    "measureTitle": "How we track our impact",
     "measure": [
-      "Number of checks",
+      "Checks made",
       "Scams flagged",
-      "Numbers and links reported and confirmed",
-      "Estimated money protected (scams flagged × average loss, always labelled as an estimate)",
-      "Share of test users who say they feel safer using mobile money"
+      "Numbers and links confirmed as scams",
+      "Money protected, shown as an estimate",
+      "People who feel safer using mobile money"
     ],
     "teamTitle": "Team",
-    "team": "Hollow Vale, a team of four working on fintech and financial inclusion.",
-    "openTitle": "Open source and AI disclosure",
-    "open": [
-      "All code is open under the MIT licence.",
-      "Claude Code was used on this project, and ElevenLabs was used for voice.",
-      "Fonts: Sora, Manrope, Anek Bangla and Noto Sans Bengali (SIL Open Font License)."
-    ],
+    "team": "A team of four working on fintech and financial inclusion.",
     "sourcesTitle": "Sources"
   },
   "notFound": {

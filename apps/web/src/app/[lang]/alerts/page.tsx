@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { WaveList } from "@/components/alerts/wave-list";
 import { Closing } from "@/components/closing";
-import { bnDigits } from "@/lib/format";
 import { getDict, isLang, type Lang } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -27,19 +26,6 @@ export default async function AlertsPage({ params }: { params: Promise<{ lang: s
             <p className="span-5 cs-8 t-lead page-head__lead">{t.alerts.lead}</p>
           </div>
           <WaveList />
-          <section className="how-waves" aria-labelledby="how-waves-h">
-            <h2 id="how-waves-h" className="block__h">
-              {t.alerts.howTitle}
-            </h2>
-            <ol>
-              {t.alerts.how.map((s, i) => (
-                <li key={s}>
-                  <span className="num">{lang === "bn" ? bnDigits(i + 1) : i + 1}</span>
-                  <p>{s}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
         </div>
       </main>
       <Closing lang={lang} close={false} />

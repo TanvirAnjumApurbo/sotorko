@@ -1,7 +1,5 @@
-// Prepared demo results. Nothing here is computed in the browser: every verdict, score and signal was
-// worked out in advance with the scoring formula
-//   risk = 1 - (1 - p_scam)(1 - 0.6 rules)(1 - 0.8 reputation)(1 - 0.5 similarity)
-// and the red-flag rules. Phone numbers are masked, as the real product shows them.
+// Prepared demo results shown by the preview. Nothing is computed in the browser, and phone numbers
+// are masked.
 
 import type { Lang } from "@/lib/i18n";
 
@@ -25,7 +23,7 @@ type T = { bn: string; en: string };
 export type Flag = {
   rule: string;
   title: T;
-  /** The exact words in the message text that fired the rule, marked on the result. */
+  /** The exact words in the message that are marked on the result. */
   phrase?: string;
   note?: T;
 };
@@ -51,8 +49,6 @@ export type Demo = {
   input?: string;
   verdict: Verdict;
   score: number;
-  signals?: { model: number; rules: number; reputation: number; similarity: number };
-  floor?: { rule: string; min: number };
   flags: Flag[];
   explanation: T;
   actions: { bn: string[]; en: string[] };
@@ -103,8 +99,6 @@ export const DEMOS: Demo[] = [
     text: "প্রিয় গ্রাহক, আপনার বিকাশ অ্যাকাউন্টটি ২৪ ঘণ্টার মধ্যে বন্ধ হয়ে যাবে। চালু রাখতে এখনই আপনার ওটিপি কোডটি এই নম্বরে বলুন: 017••-•••678",
     verdict: "scam",
     score: 92,
-    signals: { model: 0.82, rules: 0.65, reputation: 0.35, similarity: 0 },
-    floor: { rule: "R01", min: 70 },
     flags: [
       { rule: "R01", title: R01, phrase: "এখনই আপনার ওটিপি কোডটি এই নম্বরে বলুন" },
       { rule: "R02", title: R02, phrase: "বন্ধ হয়ে যাবে" },
@@ -130,8 +124,6 @@ export const DEMOS: Demo[] = [
     text: "ভাই, ভুল করে আপনার নম্বরে ৫,০০০ টাকা পাঠিয়ে ফেলেছি। খুব বিপদে আছি, দয়া করে টাকাটা এই নম্বরে ফেরত দিন: 018••-•••245। কাউকে বলার দরকার নেই।",
     verdict: "scam",
     score: 96,
-    signals: { model: 0.76, rules: 0.35, reputation: 0.99, similarity: 0 },
-    floor: { rule: "REP", min: 85 },
     flags: [
       { rule: "R04", title: R04, phrase: "ভুল করে আপনার নম্বরে ৫,০০০ টাকা পাঠিয়ে ফেলেছি" },
       { rule: "REP", title: { bn: "নিশ্চিত প্রতারক নম্বর, ১২ বার রিপোর্ট", en: "Confirmed scam number, reported 12 times" }, phrase: "018••-•••245" },
@@ -158,7 +150,6 @@ export const DEMOS: Demo[] = [
     text: "Abhinandan! Apni Grameenphone er lucky draw te 50,000 taka jitechen. Taka pete 500 taka processing fee ei number e bKash korun: 019••-•••031. Offer aj raat 12 tay shesh.",
     verdict: "scam",
     score: 97,
-    signals: { model: 0.91, rules: 0.55, reputation: 0.2, similarity: 0.89 },
     flags: [
       { rule: "R13", title: R13, phrase: "Taka pete 500 taka processing fee ei number e bKash korun" },
       { rule: "R03", title: R03, phrase: "lucky draw te 50,000 taka jitechen" },
@@ -185,7 +176,6 @@ export const DEMOS: Demo[] = [
     text: "Part-time job offer! Work from home and earn Tk 3,000 per day. Only 20 seats left. Pay Tk 500 registration fee to confirm your seat: bit.ly/job-bd-2026",
     verdict: "scam",
     score: 94,
-    signals: { model: 0.86, rules: 0.4, reputation: 0, similarity: 0.87 },
     flags: [
       { rule: "R05", title: R05, phrase: "Pay Tk 500 registration fee to confirm your seat" },
       { rule: "R09", title: R09, phrase: "bit.ly/job-bd-2026" },
@@ -212,7 +202,6 @@ export const DEMOS: Demo[] = [
     text: "আমি বিকাশ অফিস থেকে বলছি। আপনার অ্যাকাউন্ট আপডেট করতে হবে, না হলে লেনদেন বন্ধ থাকবে। প্লে স্টোর থেকে AnyDesk ইনস্টল করে স্ক্রিনে আসা ৯ অঙ্কের কোডটি আমাকে দিন।",
     verdict: "scam",
     score: 93,
-    signals: { model: 0.9, rules: 0.5, reputation: 0, similarity: 0 },
     flags: [
       { rule: "R12", title: R12, phrase: "AnyDesk ইনস্টল করে স্ক্রিনে আসা ৯ অঙ্কের কোডটি আমাকে দিন" },
       { rule: "R02", title: R02, phrase: "না হলে লেনদেন বন্ধ থাকবে" },
@@ -236,7 +225,6 @@ export const DEMOS: Demo[] = [
     text: "Your OTP for online payment of Tk 1,250.00 is 4••••2. It is valid for 3 minutes. Do not share this OTP with anyone. Bank staff will never ask for it.",
     verdict: "safe",
     score: 8,
-    signals: { model: 0.08, rules: 0, reputation: 0, similarity: 0 },
     flags: [],
     explanation: {
       bn: "এটি ব্যাংকের সাধারণ ওটিপি মেসেজ। এখানে কিছু চাওয়া হয়নি, বরং নিজেই বলা আছে “কাউকে দেবেন না”। আপনি নিজে পেমেন্ট শুরু করে থাকলে এটি স্বাভাবিক।",
@@ -257,7 +245,6 @@ export const DEMOS: Demo[] = [
     text: "You have a pending reward from your network. Claim before it expires: tinyurl.com/claim-gift-bd",
     verdict: "suspicious",
     score: 51,
-    signals: { model: 0.38, rules: 0.35, reputation: 0, similarity: 0 },
     flags: [
       { rule: "R09", title: R09, phrase: "tinyurl.com/claim-gift-bd" },
       { rule: "R03", title: R03, phrase: "You have a pending reward" },
@@ -282,7 +269,6 @@ export const DEMOS: Demo[] = [
     text: "মাত্র ১৪৯ টাকায় ৩০ জিবি ইন্টারনেট, মেয়াদ ৩০ দিন। কিনতে অপারেটরের অ্যাপে যান বা নিকটস্থ রিটেইলারে বলুন।",
     verdict: "safe",
     score: 12,
-    signals: { model: 0.12, rules: 0, reputation: 0, similarity: 0 },
     ad: true,
     flags: [],
     explanation: {
@@ -304,7 +290,6 @@ export const DEMOS: Demo[] = [
     text: "মা, আমি ঠিকমতো বাসায় পৌঁছে গেছি। রাতে খেয়ে ফোন দেব।",
     verdict: "safe",
     score: 3,
-    signals: { model: 0.03, rules: 0, reputation: 0, similarity: 0 },
     flags: [],
     explanation: {
       bn: "এটি পরিচিত কারো সাধারণ ব্যক্তিগত মেসেজ বলে মনে হচ্ছে। এখানে টাকা, পিন বা লিংকের কোনো কথা নেই।",
@@ -321,8 +306,6 @@ export const DEMOS: Demo[] = [
     text: "Apnar Nagad account e 25,000 taka bonus ese gese. Claim korte ekhoni PIN number din ei link e: nagad-bonus.top/claim",
     verdict: "scam",
     score: 98,
-    signals: { model: 0.93, rules: 0.95, reputation: 0, similarity: 0.9 },
-    floor: { rule: "R01", min: 70 },
     flags: [
       { rule: "R01", title: R01, phrase: "PIN number din" },
       { rule: "R10", title: R10, phrase: "nagad-bonus.top/claim", note: { bn: "অফিসিয়াল: nagad.com.bd", en: "Official: nagad.com.bd" } },
@@ -349,7 +332,6 @@ export const DEMOS: Demo[] = [
     text: "Send Money Tk 1,500.00 to 01•••••••42 successful. Fee Tk 5.00. Balance Tk 3,920.50. TrxID 9KX7••••Q2 at 30/11/2026 09:12",
     verdict: "safe",
     score: 5,
-    signals: { model: 0.05, rules: 0, reputation: 0, similarity: 0 },
     flags: [],
     explanation: {
       bn: "এটি একটি সাধারণ লেনদেনের নিশ্চিতকরণ মেসেজ। এখানে কিছু চাওয়া হয়নি, কোনো লিংকও নেই।",

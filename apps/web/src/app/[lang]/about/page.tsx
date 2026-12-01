@@ -68,19 +68,6 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
             </div>
           </section>
 
-          <section className="grid read-sec" aria-labelledby="open-h">
-            <div className="span-5">
-              <h2 id="open-h" className="t-h3">
-                {a.openTitle}
-              </h2>
-            </div>
-            <ul className="span-7 cs-6 dash-list">
-              {a.open.map((o) => (
-                <li key={o}>{o}</li>
-              ))}
-            </ul>
-          </section>
-
           <section className="grid read-sec" id="sources" aria-labelledby="src-h">
             <div className="span-5">
               <h2 id="src-h" className="t-h3">
@@ -89,7 +76,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
             </div>
             <ol className="span-7 cs-6 sources">
               {t.sources.map((s) => (
-                <li key={s.id}>
+                <li key={s.id} id={`src-${s.id}`}>
                   <a className="link" href={s.href} target="_blank" rel="noopener noreferrer">
                     {s.label}
                   </a>

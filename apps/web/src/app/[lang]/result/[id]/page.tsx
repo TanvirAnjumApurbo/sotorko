@@ -9,7 +9,7 @@ import { TONE, VerdictBadge } from "@/components/result/verdict";
 import { DEMOS, getDemo, type Demo } from "@/data/demos";
 import { getWave } from "@/data/waves";
 import { cn } from "@/lib/cn";
-import { bnDigits, num } from "@/lib/format";
+import { bnDigits } from "@/lib/format";
 import { fill, getDict, href, isLang, type Dict, type Lang } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
 
@@ -115,7 +115,6 @@ export default async function ResultPage({ params }: { params: Promise<{ lang: s
                           {f.phrase && <span className={cn("flag-list__quote", (d.script !== "bangla" || /[a-z]/i.test(f.phrase)) && "latin")}>“{f.phrase}”</span>}
                           {f.note && <span className="flag-list__note latin">{f.note[lang]}</span>}
                         </span>
-                        <span className="flag-list__rule latin">{f.rule}</span>
                       </li>
                     ))}
                   </ol>
@@ -126,36 +125,6 @@ export default async function ResultPage({ params }: { params: Promise<{ lang: s
                   </p>
                 )}
               </section>
-
-              {/* how the score was reached */}
-              {d.signals && (
-                <details className="block why">
-                  <summary className="block__h why__sum">{t.result.why}</summary>
-                  <div className="why__body">
-                    <dl className="signals">
-                      {(["model", "rules", "reputation", "similarity"] as const).map((k) => (
-                        <div key={k} className="signal">
-                          <dt>{t.result.signals[k]}</dt>
-                          <dd>
-                            <span className="signal__bar" aria-hidden="true">
-                              <i style={{ width: `${Math.round(d.signals![k] * 100)}%` }} />
-                            </span>
-                            <span className="num signal__v">{num(d.signals![k], lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                    <p className="why__formula latin">
-                      risk = 1 − (1 − p<sub>scam</sub>)(1 − 0.6·rules)(1 − 0.8·reputation)(1 − 0.5·similarity) → {d.score}
-                    </p>
-                    {d.floor && <p className="t-small">{fill(t.result.floor, { rule: d.floor.rule, min: n(d.floor.min) })}</p>}
-                    <p className="t-small muted">{t.result.whyNote}</p>
-                    <p className="t-small muted">
-                      {t.result.model}: <span className="latin">clf-xlmr-v1-int8 (planned)</span>
-                    </p>
-                  </div>
-                </details>
-              )}
             </div>
 
             <aside className="span-4 cs-9 result-side">
@@ -207,10 +176,6 @@ export default async function ResultPage({ params }: { params: Promise<{ lang: s
                   {t.common.helpline.title}
                 </h2>
                 <ul className="help-list">
-                  <li>
-                    <span>{t.common.helpline.provider}</span>
-                    <small className="muted">{t.common.helpline.providerLine}</small>
-                  </li>
                   <li>
                     <a className="link" href={`tel:${SITE.helplines.bangladeshBank}`}>
                       {t.common.helpline.bb} <span className="num">{n(Number(SITE.helplines.bangladeshBank))}</span>
