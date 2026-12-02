@@ -18,7 +18,7 @@ Check a message, screenshot, phone number or link **before** you send money or s
 ![UN SDG 8.10](https://img.shields.io/badge/UN_SDG-8.10-A21942?style=flat-square)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0B1530?style=flat-square)](LICENSE)
 
-**[Open the live site](https://sotorko-six.vercel.app)** · [About](#about) · [Screenshots](#screenshots) · [Features](#features) · [Telegram](#telegram) · [Run locally](#run-locally)
+**[Open the live site](https://sotorko-six.vercel.app)** · [About](#about) · [Screenshots](#screenshots) · [Features](#features) · [Telegram](#telegram) · [Run locally](#run-locally) · [AI disclosure](#ai-disclosure)
 
 </div>
 
@@ -95,14 +95,42 @@ Then open <http://localhost:3000/en/> for English or <http://localhost:3000/bn/>
 
 ## AI disclosure
 
-Claude Code was used on this project, and ElevenLabs was used for voice.
+Sotorko was made with AI tools. This section lists each one and what it did.
+
+| Where | AI tool | What it did |
+| --- | --- | --- |
+| Website code and page text | [Claude Code](https://claude.com/claude-code) (Anthropic) | Wrote and edited the code in this repository and the page text, working from the team's direction. |
+| Sample data | Claude Code | Wrote the demo messages, scores, scam waves and dashboard figures shown in the preview. All of it is invented for demonstration. |
+| Logo files, icons and README pictures | Claude Code | Wrote the scripts that draw the logo from the brand fonts and capture the screenshots. |
+| Pitch video, voice-over | [ElevenLabs](https://elevenlabs.io) | Made the narration and the scam-call line with AI text-to-speech. Both are synthetic voices, not real people. |
+| Pitch video, picture, music and sound effects | Claude Code | Wrote the code that animates the picture and synthesises the music and effects. No audio samples and no music-generation model were used. |
+| Pitch video, timing | [OpenAI Whisper](https://github.com/openai/whisper) (open source, run on the team's own computer) | Found where each word falls in the voice-over so the picture lines up. No audio was sent anywhere. |
+| Pitch deck | Claude Code | Built the slides from the team's plan. |
+
+**What is not AI.** In this preview no AI model runs and no outside AI service is called. The results are prepared
+samples, and no real message is analysed. Live checking is not open yet.
+
+**Labels.** AI-made material is marked where people see it. Preview results carry a "Demo result" tag. DemoWallet
+carries a "Demo" tag and says it is fictional. The pitch video's end card and description credit Claude and
+ElevenLabs.
+
+**Images and video.** No picture in this repository was made by an image or video model. The logo and icons are
+drawn from the brand fonts, the README pictures are screenshots of the site, and the two demo SMS screenshots are
+mock-ups of invented messages. The only AI-made audio is the pitch video's voice-over, and the video says so.
+
+## Outside services
+
+The site calls no outside API when you use it. It is hosted on Vercel. Google Fonts are downloaded when the site is
+built and then served from the site itself, so a visitor's browser never contacts Google. Telegram links open
+[@SotorkoBot](https://t.me/SotorkoBot).
 
 ## Open-source credits
 
 Sotorko is built with Next.js, React, TypeScript, Tailwind CSS, Base UI, Motion, Sonner, input-otp, Recharts,
 next-themes, class-variance-authority, clsx, ESLint and PostCSS. Fonts: Sora, Manrope, Anek Bangla and Noto Sans
 Bengali (SIL Open Font License). The Telegram icon is from Simple Icons (CC0). The moving phrase row and the
-rippling headline come from [Taste Skill](https://github.com/Leonxlnx/taste-skill) (MIT).
+rippling headline come from [Taste Skill](https://github.com/Leonxlnx/taste-skill) (MIT). The brand files, README
+pictures and pitch video were made with Playwright, Puppeteer, FFmpeg, HarfBuzz and OpenAI Whisper.
 
 ## License
 
